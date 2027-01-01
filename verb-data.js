@@ -333,7 +333,7 @@ propose||Pman -.7 0 1 hold 60;_@ring 0 .15 .2 -1;Pwoman .8 0 1.05 wow -40;@heart
 protect|rain|Pman -.2 0 1.1 hold 20;@umbrella .3 .3 1.1 .9;Pgirl .7 .2 .75 none|撐傘保護她
 proud||Pboy 0 0 1.15 flex;e🏅 0 1.5 .45 .5 .6;e✨ 1.1 2.6 0 .7 .7|我做到了，很驕傲
 prove||b#fff 0 1.2 0 2.2 1.6 .1;e👣 -.5 1.2 .07 .7 .7;e=#333 .1 1.2 .07 .4 .4;e🐱 .7 1.2 .07 .7 .7;e✔️ 1.2 2.1 .1 .6 .6|有腳印，證明是貓
-quarter||c#eb5 0 .7 0 .9 .9 .3 90 /90;e¼#e33 1.5 .9 0 .9 .9;t#ccc 0 .05 0 .9 .03 /90|四分之一塊
+quarter|eaten|@cakeQuarter 0 0 1.2 1.35|四分之一塊
 range=reach||Pboy -.5 0 1.1 up 20;@shelf 1.1 -.5 .8;e手伸高#e33 -.5 3.2 0 1.1 .4|伸手去拿
 reach~2|road|@house 1.8 -.9 .9;>x -2.2 .6 3;@car 0 .3 .6;>.;e到了！#e33 0 2.6 0 1 .5|到達了
 rare||@grass 0 0 .8;@luck .2 .4 .5 .4;e很少見#e33 0 2.4 0 1.2 .45|很少見

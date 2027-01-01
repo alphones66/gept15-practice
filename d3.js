@@ -23,7 +23,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 .opps{margin:10px 0 0;min-height:62px;font-size:20px}.opps small{display:block;font-size:16px;color:#7a5a40}
 .oppt{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:8px}.oppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.oppl button,.oppt button{padding:10px 8px;border:2px solid #f1d9bf;border-radius:12px;background:#fff;font:inherit;font-size:16px;color:#3a2a1a;cursor:pointer}.oppt button.on{background:#ffeeda;border-color:#ef6c1f}
 .oppl small{display:block;color:#7a5a40}</style>`);
-const d3Load = () => D3.mod || (D3.mod = import('./noun3d.js?v=5').then(n => { D3.nm = n; return  import('./opp3d.js?v=5'); }).catch(e => { D3.mod = null; throw e; }));
+const d3Load = () => D3.mod || (D3.mod = import('./noun3d.js?v=6').then(n => { D3.nm = n; return  import('./opp3d.js?v=6'); }).catch(e => { D3.mod = null; throw e; }));
 /* 例句、問答的 3D 圖：先放靜止的圖，按一下就會動 */
 const WHO3 = ['boy', 'girl', 'man', 'woman', 'old', 'granny', 'boy#f93'];
 const bub = (w, k) => `<button class="bub ${k}" data-exline="${k}:${esc(w)}" aria-label="${k === 'q' ? '聽問題' : '聽回答'}"><i></i><em>🔊</em>${kar(EX[w][k === 'q' ? 2 : 4])}</button>`;

@@ -91,6 +91,13 @@
         if (/ (tank) /.test(q)) return ret('/home', two(tank(0, !/ bottom /.test(q)), ''));
         if (/ (swim|live|ocean|below) /.test(q)) return asker ? ret('/home', two(tank(0, 1), '')) : ret('/under', { d: / boat /.test(q) ? ['Fboat .1 -.6 1.9 2.5', ...S3] : S3, h: null });
       } }
+    /* 吃了一半、四分之一、一塊、切成四塊：要看得出原本一整個，還剩多少 */
+    { const q = (' ' + text0 + ' ' + ctx + ' ').toLowerCase().replace(/[^a-z]/g, ' ').replace(/ +/g, ' '), ans = ' ' + text0.toLowerCase().replace(/[^a-z]+/g, ' '), fd = (q.match(/ (cake|pizza) /) || [])[1], how = !fd ? '' : / ate half /.test(ans) ? 'Half' : / ate a quarter /.test(ans) ? 'Quarter' : / ate the whole /.test(ans) ? 'All' : / divide /.test(ans) ? 'Four' : / (a|one) piece /.test(ans) ? 'Piece' : '';
+      if (how && !(fd === 'cake' && how === 'All') && !(fd === 'pizza' && /Four|Quarter/.test(how))) {
+        const sl = fd === 'cake' ? 'U一片蛋糕 .34 bite' : 'U一片披薩 .34 bite', eat = /Half|Quarter|All|Piece/.test(how), b = asker || (who.startsWith('boy') ? 'girl' : 'boy'), two = asker || /All|Four/.test(how), d = [`c#c8704a -1.3 .32 -.02 .27 .24 .64`, `P${who} -1.3 0 .98 dine 62`, ...(eat ? [sl + ' 0'] : [])];
+        if (two) d.push('c#c8704a 1.3 .32 -.02 .27 .24 .64', `P${b} 1.3 0 .98 ${asker && how !== 'All' ? 'askSit' : 'dine'} -62`, ...(how === 'All' ? [sl + ' 1.4'] : []));
+        d.push('c#b07a48 0 .98 .1 .8 .8 .07', 'c#8a5a30 0 .5 .1 .07 .07 .96', 'c#8a5a30 0 .03 .1 .34 .38 .05', `@${fd}${how} 0 .1 .56 1.56`); return { f: 'eaten /kitchen', d: d.join(';'), h: asker ? [[1.3, 2.25, 0], [-1.3, 2.25, 0]] : null };
+      } }
     const text = window.sentFull(text0, ctx), K = parse(text, head), C = ctx ? parse(ctx, head) : [], has = (...w) => K.some(k => w.includes(k.t) || w.includes(k.l)), hl = head.toLowerCase(), all = ' ' + K.map(k => k.t).join(' ') + ' ';
     if (!K.length) return null; let vi = K.findIndex((k, i) => k.v && !(k.l === 'have' && K[i + 1]?.t === 'to') && !(k.l === 'do' && K.slice(i + 1).some(q => q.v)) && !/^(let|keep|try|go)$/.test(K.slice(i + 1).some(q => q.v) ? k.l : '')), V0 = vi >= 0 ? K[vi].l : ''; if (/^(like|love|want|need|hope|wish|enjoy|learn|try|go|start|begin|finish)$/.test(V0) || / (love|want|like) to /.test(all)) { const j = K.findIndex((k, i) => i > vi && i <= vi + 3 && (k.v || VERB[k.l]) && (K[i - 1].t === 'to' || /ing$/.test(k.t))); if (j > 0 && VERB[K[j].l]) vi = j; }
     const V = vi >= 0 ? K[vi].l : '', act = VERB[V] || '', be = K.findIndex(k => BE.has(k.t)), cutAt = vi >= 0 ? vi : be >= 0 ? be : K.length;
