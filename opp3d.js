@@ -190,19 +190,22 @@ function build(name) {
 }
 function clear() { if (!cur) return; cancelAnimationFrame(raf); S.remove(cur.g); cur.g.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } }); cur = null; }
 function draw(c, w, h) { const [d, y, l] = c.e.cam; cam.aspect = w / h; cam.position.set(.35 * sin(c.t * .35), y, d); cam.lookAt(0, l, 0); cam.updateProjectionMatrix(); const k = c.k * c.k * (3 - 2 * c.k); c.f(k, c.t); R.setSize(w, h, false); R.render(S, cam); }
+/* 兩個說話的人的頭在圖的哪裡（0～1），給對話框的尖角用 */
+const spot = c => c.e.heads ? c.e.heads.map(p => { const [d, y, l] = c.e.cam; cam.aspect = 4 / 3; cam.position.set(0, y, d); cam.lookAt(0, l, 0); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); const v = new T.Vector3(...p).project(cam); return [(v.x + 1) / 2, (1 - v.y) / 2]; }) : null;
+export let heads = null;
 /* 放進頁面：回傳 { side(0|1) } */
 export function mount(el, name) {
   if (cur && hostEl && hostEl !== el && hostEl.isConnected) { const r = hostEl.getBoundingClientRect(); draw(cur, Math.max(40, Math.round(r.width)), Math.max(30, Math.round(r.height))); const im = new Image(); im.src = R.domElement.toDataURL('image/jpeg', .9); const h = hostEl; h.textContent = ''; h.appendChild(im); }
-  cur = build(name); hostEl = el; const me = cur; el.textContent = ''; el.appendChild(R.domElement); let last = performance.now(), was = last;
-  const loop = now => { if (me !== cur) return; if (!el.isConnected) { clear(); return; } raf = requestAnimationFrame(loop); const dt = min(.05, (now - last) / 1000); if (now - last < 24) return; last = now; if (document.hidden) return; me.t += dt; const dk = min(.3, (now - was) / 1000) / .9; was = now; me.k = me.to > me.k ? min(1, me.k + dk) : max(0, me.k - dk); const b = el.getBoundingClientRect(); if (b.bottom < 0 || b.top > innerHeight) return; draw(me, max(40, Math.round(b.width)), max(30, Math.round(b.height))); };
+  cur = build(name); heads = spot(cur); hostEl = el; const me = cur; if (me.e.at) me.t = .7; el.textContent = ''; el.appendChild(R.domElement); let last = performance.now(), was = last;
+  const loop = now => { if (me !== cur) return; if (!el.isConnected) { clear(); return; } raf = requestAnimationFrame(loop); const dt = min(.09, (now - last) / 1000); if (now - last < 24) return; last = now; if (document.hidden) return; me.t += dt; const dk = min(.3, (now - was) / 1000) / .9; was = now; me.k = me.to > me.k ? min(1, me.k + dk) : max(0, me.k - dk); const b = el.getBoundingClientRect(); if (b.bottom < 0 || b.top > innerHeight) return; draw(me, max(40, Math.round(b.width)), max(30, Math.round(b.height))); };
   me.loop = loop; raf = requestAnimationFrame(loop); return { side: (s, now) => { me.to = s; if (now) me.k = s; } };
 }
 export const stop = () => clear();
 /* 畫一張靜止的圖（例句用）：先收起正在動的，畫完放回去 */
 export function still(name, side = 0, w = 480, h = 360) {
   if (!R) init(); const keep = cur, st = keep && [S.background.clone(), fl.material.color.clone(), fl.visible, amb.intensity, sun.intensity]; if (keep) { cancelAnimationFrame(raf); S.remove(keep.g); cur = null; }
-  let out = ''; try { cur = build(name); cur.k = side; for (let i = 0; i < 2; i++) { cur.t = 1.5 + i * .02; draw(cur, w, h); } out = R.domElement.toDataURL('image/jpeg', .85); } finally {
+  let out = ''; try { cur = build(name); cur.k = side; for (let i = 0; i < 2; i++) { cur.t = (cur.e.at || 1.5) + i * .02; draw(cur, w, h); } heads = spot(cur); out = R.domElement.toDataURL('image/jpeg', .85); } finally {
     clear(); if (keep) { S.add(keep.g); S.background.copy(st[0]); fl.material.color.copy(st[1]); fl.visible = st[2]; amb.intensity = st[3]; sun.intensity = st[4]; cur = keep; if (hostEl.isConnected) { const b = hostEl.getBoundingClientRect(); draw(cur, max(40, Math.round(b.width)), max(30, Math.round(b.height))); raf = requestAnimationFrame(keep.loop); } }
   } return out;
 }
-export const test = { names: Object.keys(SC), shot(name, ks, w = 220) { cur = build(name); const out = ks.map(q => { cur.k = q; for (let i = 0; i < 3; i++) { cur.t = 1.1 + q * .9 + i * .02; draw(cur, w, w * .75); } const im = new Image(); im.src = R.domElement.toDataURL('image/jpeg', .85); return im; }); const tri = R.info.render.triangles; clear(); return { out, tri }; } };
+export const test = { names: Object.keys(SC), shot(name, ks, w = 220, at) { cur = build(name); const out = ks.map(q => { cur.k = q; for (let i = 0; i < 3; i++) { cur.t = (at ?? cur.e.at ?? 1.1 + q * .9) + i * .02; draw(cur, w, w * .75); } const im = new Image(); im.src = R.domElement.toDataURL('image/jpeg', .85); return im; }); const tri = R.info.render.triangles; clear(); return { out, tri }; } };

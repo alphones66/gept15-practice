@@ -1,5 +1,6 @@
 /* 3D 圖下面的句子：單字|英文句子|中文。每個字自己一句，要對得上 verb-data.js 的圖。第二個意思寫「單字~2」。改完跑 node ../tools/noun_check.cjs */
 window.PIC_SENT = `
+bat|A bat flies at night.|蝙蝠晚上飛。
 bring|Ben brings a book to school.|Ben 帶書來學校。
 bring~2|Heavy rain brings a flood.|下大雨，導致淹水。
 cause|Heavy rain causes a flood.|大雨造成淹水。

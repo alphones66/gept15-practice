@@ -12,6 +12,10 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 .d3{width:100%;max-width:420px;aspect-ratio:4/3;margin:0 auto 8px;border-radius:16px;overflow:hidden;background:#fdf3df;display:flex;align-items:center;justify-content:center;font-size:64px}
 .d3 canvas,.d3 img{display:block;width:100%;height:100%;border-radius:16px}
 .d3s{width:100%;max-width:340px;aspect-ratio:4/3;margin:0 auto 8px;border-radius:14px;overflow:hidden;background:#fdf3df;display:flex;align-items:center;justify-content:center;cursor:pointer}.d3s canvas,.d3s img{display:block;width:100%;height:100%}
+.talk{position:relative;max-width:420px;margin:0 auto}.talk .d3s{max-width:420px}
+.bub{position:relative;z-index:2;display:block;width:fit-content;max-width:86%;margin:0 auto 8px 0;padding:8px 14px;border:3px solid #7ab0f0;border-radius:18px;background:#fff;color:#3a2a1a;font:inherit;font-size:19px;line-height:1.45;text-align:left;cursor:pointer}.bub.q{z-index:1;margin:0 0 8px auto}.bub.a{border-color:#f0a050;margin-bottom:12px}
+.bub em{font-style:normal;margin-right:6px}.bub.on{background:#fff3c4;box-shadow:0 0 0 4px #ffd24a}
+.bub i{display:none;position:absolute;top:100%;width:22px;pointer-events:none;background:#7ab0f0;clip-path:polygon(0 0,100% 0,50% 100%)}.bub.a i{background:#f0a050}
 .d3cap{display:inline-block;max-width:100%;margin:2px 0 6px;padding:8px 16px;border:0;border-radius:14px;background:#fff1dd;color:#3a2a1a;font:inherit;font-size:20px;line-height:1.5;cursor:pointer}
 .opp{margin:14px 0 4px;padding:12px;border:3px solid #ffd3a8;border-radius:18px;background:#fffaf2}.opp h3{margin:0 0 8px;font-size:19px}
 .opp2{display:flex;gap:10px;max-width:420px;margin:0 auto}.opp2 button{flex:1;min-width:0;padding:10px 4px;border:3px solid #e6d8c6;border-radius:14px;background:#fff;font:inherit;color:#3a2a1a;cursor:pointer}
@@ -19,24 +23,39 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 .opps{margin:10px 0 0;min-height:62px;font-size:20px}.opps small{display:block;font-size:16px;color:#7a5a40}
 .oppt{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:8px}.oppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.oppl button,.oppt button{padding:10px 8px;border:2px solid #f1d9bf;border-radius:12px;background:#fff;font:inherit;font-size:16px;color:#3a2a1a;cursor:pointer}.oppt button.on{background:#ffeeda;border-color:#ef6c1f}
 .oppl small{display:block;color:#7a5a40}</style>`);
-const d3Load = () => D3.mod || (D3.mod = import('./noun3d.js?v=3').then(n => { D3.nm = n; return  import('./opp3d.js?v=3'); }).catch(e => { D3.mod = null; throw e; }));
+const d3Load = () => D3.mod || (D3.mod = import('./noun3d.js?v=4').then(n => { D3.nm = n; return  import('./opp3d.js?v=4'); }).catch(e => { D3.mod = null; throw e; }));
 /* 例句、問答的 3D 圖：先放靜止的圖，按一下就會動 */
 const WHO3 = ['boy', 'girl', 'man', 'woman', 'old', 'granny', 'boy#f93'];
-const sentBox = (w, k, emo) => `<div class="d3s" data-d3="sent:${k}:${esc(w)}" role="img" aria-label="這句話的 3D 圖，按一下會動"><span class="pic">${emo}</span></div>`;
+const bub = (w, k) => `<button class="bub ${k}" data-exline="${k}:${esc(w)}" aria-label="${k === 'q' ? '聽問題' : '聽回答'}"><i></i><em>🔊</em>${kar(EX[w][k === 'q' ? 2 : 4])}</button>`;
+const sentBox = (w, k, emo) => k === 'a' ? `<div class="talk">${bub(w, 'q')}${bub(w, 'a')}${sentPic(w, k, emo)}</div>` : sentPic(w, k, emo);
+const sentPic = (w, k, emo) => `<div class="d3s" data-d3="sent:${k}:${esc(w)}" role="img" aria-label="這句話的 3D 圖，按一下會動"><span class="pic">${emo}</span></div>`;
 function sentName(m, w, k) {
-  const ex = EX[w], a = k === 'a', r = window.sentScene(ex[a ? 4 : 0], { head: w, ctx: a ? ex[2] : '', who: WHO3[a ? PAIR[personIdx(w)] : personIdx(w)] });
-  if (r) return [m.def('句' + k + w, r), 0]; const o = OPP.by.get(w); return o ? [OPP.list[o[0].p].sc, o[0].s] : ['n:' + w, 0];
+  const ex = EX[w], a = k === 'a', r = window.sentScene(ex[a ? 4 : 0], { head: w, ctx: a ? ex[2] : '', who: WHO3[a ? PAIR[personIdx(w)] : personIdx(w)], asker: a ? WHO3[personIdx(w)] : '', alt: a ? ex[0] : ex[2] + ' ' + ex[4] });
+  if (r) return [m.def('句' + k + w, r), 0]; const o = OPP.by.get(w), n = m.nouns.get(w); if (a && n) return [m.def('句' + k + w, window.sentTalk(w, WHO3[PAIR[personIdx(w)]], WHO3[personIdx(w)], ex[4], ex[2], ex[0])), 0]; if (!o && n && n[2][0] !== '=' && !/sea|road|grass|night|dark/.test(n[1])) return [m.def('句' + k + w, { f: n[1] + ' /' + window.sentPlace(ex[a ? 4 : 0], a ? ex[2] : '', w, a ? ex[0] : ex[2] + ' ' + ex[4]) + ' ' + window.sentNight(ex[a ? 4 : 0], a ? ex[2] : ''), d: n[2] }), 0]; return o ? [OPP.list[o[0].p].sc, o[0].s] : ['n:' + w, 0];
 }
+/* 對話框的尖角指到說話的人的頭；正在唸的那一個框會變色，3D 的人也會跟著說 */
+function talkPut(el, h) {
+  const b = el.parentNode; if (!h || !b.classList.contains('talk')) return; const [q, a] = [...b.querySelectorAll('.bub')], r = el.getBoundingClientRect(), o = b.getBoundingClientRect(), X = h.map(p => r.left - o.left + Math.min(.94, Math.max(.06, p[0])) * r.width), right = X[0] > X[1];
+  q.style.margin = right ? '0 0 8px auto' : '0 auto 8px 0'; a.style.margin = right ? '0 auto 12px 0' : '0 0 12px auto'; a.style.maxWidth = Math.max(o.width * .5, (right ? X[0] : o.width - X[0]) - 20) + 'px';
+  const p = el.getBoundingClientRect(); [q, a].forEach((u, i) => { const c = u.getBoundingClientRect(), t = u.querySelector('i'), x = Math.min(c.width - 32, Math.max(10, X[i] + o.left - c.left - 11)); t.style.left = x + 'px'; t.style.height = Math.max(12, p.top + Math.max(.03, h[i][1]) * p.height - c.bottom) + 'px'; t.style.display = 'block'; });
+}
+addEventListener('resize', () => document.querySelectorAll('.talk .d3s').forEach(async el => { if (!D3.mod || !el.querySelector('canvas,img')) return; const m = await d3Load(), w = el.dataset.d3.split(':').slice(2).join(':'), [n, s] = sentName(D3.nm, w, 'a'); if (!el.querySelector('canvas')) { m.still(n, s, 80, 60); talkPut(el, m.heads); } }));
+setInterval(() => { const b = document.querySelector('.talk'); if (!b) return; const ks = [...b.parentNode.querySelectorAll('.kar')], n = ks.findIndex((k, i) => i > 1 && k.querySelector('.now')), who = n < 0 ? -1 : n < 4 ? 0 : 1; if (D3.nm) D3.nm.talk.who = who; b.querySelectorAll('.bub').forEach((u, i) => u.classList.toggle('on', i === who)); }, 120);
 async function sentStills(k0) {   // 一張一張慢慢畫，不要卡住
   let m; try { m = await d3Load(); } catch (_) { return; }
   for (const el of document.querySelectorAll('.d3s')) {
     await new Promise(r => setTimeout(r, 260)); if (!el.isConnected || k0 !== D3.card) return; if (el.querySelector('canvas,img')) continue;
-    const [, k, ...w] = el.dataset.d3.split(':'); try { const [n, s] = sentName(D3.nm, w.join(':'), k), im = new Image(); im.alt = ''; im.src = m.still(n, s); el.textContent = ''; el.appendChild(im); } catch (e) { console.warn('例句圖', w, e); }
+    const [, k, ...w] = el.dataset.d3.split(':'); try { const [n, s] = sentName(D3.nm, w.join(':'), k), im = new Image(); im.alt = ''; im.src = m.still(n, s); el.textContent = ''; el.appendChild(im); talkPut(el, m.heads); } catch (e) { console.warn('例句圖', w, e); }
   }
 }
+/* 晚上的圖：沒有人在說話的時候，貓頭鷹咕咕叫（按了圖才會叫，最多 3 次） */
+let hootC = null, hootN = 0, hootQ = 0;
+function hootOn() { hootN = 0; hootQ = 0; try { hootC = hootC || new (window.AudioContext || window.webkitAudioContext)(); hootC.resume(); } catch (_) {} }
+function hoot() { D3.nm.talk.hoot = performance.now(); if (!hootC || hootC.state !== 'running') return; [[0, .22], [.34, .5]].forEach(([at, len]) => { const t = hootC.currentTime + .03 + at, o = hootC.createOscillator(), v = hootC.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(350, t); o.frequency.exponentialRampToValueAtTime(400, t + len * .3); o.frequency.exponentialRampToValueAtTime(320, t + len); v.gain.setValueAtTime(.0001, t); v.gain.exponentialRampToValueAtTime(.16, t + .05); v.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(v).connect(hootC.destination); o.start(t); o.stop(t + len + .02); }); }
+setInterval(() => { const el = document.querySelector('.d3s canvas'); if (!el || !D3.nm || hootN > 2 || document.hidden) return; let busy = document.querySelector('.kar .now'); try { busy = busy || speechSynthesis.speaking || spEl && !spEl.paused && !spEl.ended; } catch (_) {} if (busy) { hootQ = 0; return; } if (++hootQ < (hootN ? 9 : 4)) return; const n = el.parentNode.dataset.d3.split(':'), d = D3.nm.nouns.get('句' + n[1] + n.slice(2).join(':')); if (!d || !/\bnight\b/.test(d[1])) return; hootQ = 0; hootN++; hoot(); }, 400);
 async function sentLive(el) {
-  if (!el || el.querySelector('canvas')) return; clearInterval(D3.auto); const k = ++D3.k; D3.h = null;
-  try { const m = await d3Load(); if (k !== D3.k || !el.isConnected) return; const [, q, ...w] = el.dataset.d3.split(':'), [n, s] = sentName(D3.nm, w.join(':'), q); m.mount(el, n).side(s, true); } catch (e) { console.warn('例句圖', e); }
+  if (!el || el.querySelector('canvas')) return; hootOn(); clearInterval(D3.auto); const k = ++D3.k; D3.h = null;
+  try { const m = await d3Load(); if (k !== D3.k || !el.isConnected) return; const [, q, ...w] = el.dataset.d3.split(':'), [n, s] = sentName(D3.nm, w.join(':'), q); m.mount(el, n).side(s, true); talkPut(el, m.heads); } catch (e) { console.warn('例句圖', e); }
 }
 const d3Again = () => { if (D3.h || !D3.name) return; d3Mount(D3.name, D3.s); };   // 例句在動的時候，按上面的大圖就換回來
 async function d3Mount(name, side = 0) {   // 打不開 3D 時，留著原本的表情圖
