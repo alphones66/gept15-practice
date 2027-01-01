@@ -11,6 +11,7 @@ const D3 = { mod: null, h: null, p: 0, s: 0, auto: 0, q: null, k: 0 };
 document.head.insertAdjacentHTML('beforeend', `<style>
 .d3{width:100%;max-width:420px;aspect-ratio:4/3;margin:0 auto 8px;border-radius:16px;overflow:hidden;background:#fdf3df;display:flex;align-items:center;justify-content:center;font-size:64px}
 .d3 canvas,.d3 img{display:block;width:100%;height:100%;border-radius:16px}
+.d3s{width:100%;max-width:340px;aspect-ratio:4/3;margin:0 auto 8px;border-radius:14px;overflow:hidden;background:#fdf3df;display:flex;align-items:center;justify-content:center;cursor:pointer}.d3s canvas,.d3s img{display:block;width:100%;height:100%}
 .d3cap{display:inline-block;max-width:100%;margin:2px 0 6px;padding:8px 16px;border:0;border-radius:14px;background:#fff1dd;color:#3a2a1a;font:inherit;font-size:20px;line-height:1.5;cursor:pointer}
 .opp{margin:14px 0 4px;padding:12px;border:3px solid #ffd3a8;border-radius:18px;background:#fffaf2}.opp h3{margin:0 0 8px;font-size:19px}
 .opp2{display:flex;gap:10px;max-width:420px;margin:0 auto}.opp2 button{flex:1;min-width:0;padding:10px 4px;border:3px solid #e6d8c6;border-radius:14px;background:#fff;font:inherit;color:#3a2a1a;cursor:pointer}
@@ -18,9 +19,28 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 .opps{margin:10px 0 0;min-height:62px;font-size:20px}.opps small{display:block;font-size:16px;color:#7a5a40}
 .oppt{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:8px}.oppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.oppl button,.oppt button{padding:10px 8px;border:2px solid #f1d9bf;border-radius:12px;background:#fff;font:inherit;font-size:16px;color:#3a2a1a;cursor:pointer}.oppt button.on{background:#ffeeda;border-color:#ef6c1f}
 .oppl small{display:block;color:#7a5a40}</style>`);
-const d3Load = () => D3.mod || (D3.mod = import('./noun3d.js?v=2').then(() => import('./opp3d.js?v=2')).catch(e => { D3.mod = null; throw e; }));
+const d3Load = () => D3.mod || (D3.mod = import('./noun3d.js?v=3').then(n => { D3.nm = n; return  import('./opp3d.js?v=3'); }).catch(e => { D3.mod = null; throw e; }));
+/* 例句、問答的 3D 圖：先放靜止的圖，按一下就會動 */
+const WHO3 = ['boy', 'girl', 'man', 'woman', 'old', 'granny', 'boy#f93'];
+const sentBox = (w, k, emo) => `<div class="d3s" data-d3="sent:${k}:${esc(w)}" role="img" aria-label="這句話的 3D 圖，按一下會動"><span class="pic">${emo}</span></div>`;
+function sentName(m, w, k) {
+  const ex = EX[w], a = k === 'a', r = window.sentScene(ex[a ? 4 : 0], { head: w, ctx: a ? ex[2] : '', who: WHO3[a ? PAIR[personIdx(w)] : personIdx(w)] });
+  if (r) return [m.def('句' + k + w, r), 0]; const o = OPP.by.get(w); return o ? [OPP.list[o[0].p].sc, o[0].s] : ['n:' + w, 0];
+}
+async function sentStills(k0) {   // 一張一張慢慢畫，不要卡住
+  let m; try { m = await d3Load(); } catch (_) { return; }
+  for (const el of document.querySelectorAll('.d3s')) {
+    await new Promise(r => setTimeout(r, 260)); if (!el.isConnected || k0 !== D3.card) return; if (el.querySelector('canvas,img')) continue;
+    const [, k, ...w] = el.dataset.d3.split(':'); try { const [n, s] = sentName(D3.nm, w.join(':'), k), im = new Image(); im.alt = ''; im.src = m.still(n, s); el.textContent = ''; el.appendChild(im); } catch (e) { console.warn('例句圖', w, e); }
+  }
+}
+async function sentLive(el) {
+  if (!el || el.querySelector('canvas')) return; clearInterval(D3.auto); const k = ++D3.k; D3.h = null;
+  try { const m = await d3Load(); if (k !== D3.k || !el.isConnected) return; const [, q, ...w] = el.dataset.d3.split(':'), [n, s] = sentName(D3.nm, w.join(':'), q); m.mount(el, n).side(s, true); } catch (e) { console.warn('例句圖', e); }
+}
+const d3Again = () => { if (D3.h || !D3.name) return; d3Mount(D3.name, D3.s); };   // 例句在動的時候，按上面的大圖就換回來
 async function d3Mount(name, side = 0) {   // 打不開 3D 時，留著原本的表情圖
-  const el = document.querySelector('.d3'), k = ++D3.k; D3.h = null; if (!el) return;
+  const el = document.querySelector('.d3'), k = ++D3.k; D3.h = null; D3.name = name; if (!el) return;
   try { const m = await d3Load(); if (k !== D3.k || !el.isConnected) return; const h = m.mount(el, name); h.side(side, true); D3.h = h; h.side(D3.s); } catch (e) { console.warn('3D 打不開', e); }
 }
 const d3Cap = k => { const c = CAP3.get(k); return c ? `<button class="d3cap" data-d3="cap:${esc(k)}">🔊 ${c[1] ? `<b>${esc(c[1])}</b><br>` : ''}${esc(c[0])}</button>` : ''; };
@@ -47,7 +67,7 @@ function oppAuto() {   // 還沒按之前，自己在兩邊變來變去
   D3.auto = setInterval(() => { if (!el.isConnected) { clearInterval(D3.auto); return; } if (!document.hidden && D3.h) oppSide(1 - D3.s); }, 4200);
 }
 function oppGo() { const s = D3.s; oppSide(s); d3Mount(OPP.list[D3.p].sc, s); oppAuto(); }
-function d3Start(w) { clearInterval(D3.auto); if (OPP.by.has(w)) oppGo(); else if (NOUN3.has(w)) { D3.s = 0; d3Mount('n:' + w); } }
+function d3Start(w) { clearInterval(D3.auto); const c = D3.card = (D3.card || 0) + 1; setTimeout(() => sentStills(c), 700); if (OPP.by.has(w)) oppGo(); else if (NOUN3.has(w)) { D3.s = 0; d3Mount('n:' + w); } }
 const oppSay = s => { const p = OPP.list[D3.p]; return [{ t: p.w[s], lang: 'en', who: LVOICE }, { t: p.z[s], lang: 'zh', who: LVOICE }]; };
 
 // ---------- 相反詞大集合、小測驗 ----------
@@ -84,8 +104,10 @@ function oppNext() {
   $app.innerHTML = `<section class="box card"><div class="emo">🏆</div><div class="msg">做完了！答對 ${Q.right} / ${Q.list.length} 題</div><div class="hint" style="text-align:center">${Q.right === Q.list.length ? '全部答對，太厲害了！' : '做完就很棒，想再玩可以再玩一次。'}</div></section><button class="big green" data-d3="quiz">🔁 再玩一次</button><button class="big blue" data-d3="list">📋 看相反詞大集合</button><button class="big alt" data-act="home">🏠 回今天的步驟</button>`; scrollTo(0, 0);
 }
 document.addEventListener('click', e => {
+  const ex = e.target.closest('.card .ex'); if (ex) sentLive(ex.querySelector('.d3s')); else if (e.target.closest('.d3,.d3cap,.opp2,.opp .say')) d3Again();
   const b = e.target.closest('[data-d3]'); if (!b) return; const [k, a, c] = b.dataset.d3.split(':');
-  if (k === 'side') { clearInterval(D3.auto); const s = +a, p = OPP.list[D3.p]; oppSide(s); speakParts([...oppSay(s), { t: p.en[s], lang: 'en', who: LVOICE }, { t: p.zh[s], lang: 'zh', who: LVOICE }]); }
+  if (k === 'sent') { const w = b.dataset.d3.split(':').slice(2).join(':'); speakParts(a === 'e' ? linePart(w, 'e') : [...linePart(w, 'q'), ...linePart(w, 'a')]); }
+  else if (k === 'side') { clearInterval(D3.auto); const s = +a, p = OPP.list[D3.p]; oppSide(s); speakParts([...oppSay(s), { t: p.en[s], lang: 'en', who: LVOICE }, { t: p.zh[s], lang: 'zh', who: LVOICE }]); }
   else if (k === 'both') { clearInterval(D3.auto); oppSide(0); speakParts([...oppSay(0), ...oppSay(1)]); const n = D3.p; setTimeout(() => { if (D3.p === n && D3.s === 0 && document.querySelector('.opp2')) oppSide(1); }, 2600); }
   else if (k === 'tab') { hush(); D3.p = +a; D3.s = +c; document.querySelectorAll('.oppt button').forEach(x => x.classList.toggle('on', x === b)); document.getElementById('oppBody').innerHTML = oppBody(D3.p); oppGo(); }
   else if (k === 'cap' || k === 'mean') {

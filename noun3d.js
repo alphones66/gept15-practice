@@ -1,5 +1,5 @@
 /* 名詞 3D 圖：把 noun-data.js 的積木文字變成會動的 3D（three.js r160，畫布在 opp3d.js）。場景名稱：n:單字 */
-import { SC, kit } from './opp3d.js?v=2';
+import { SC, kit } from './opp3d.js?v=3';
 const { T, PI, mix, M, B, add, G, ball, box, cyl, cone, tor, tube, txt, C, WHO, pet, bird, turtle, appl, tree, house, cloud, sunO, table, chair, crate, car, gift, rainO, steam, heart, bugO } = kit, { sin, cos, abs, max, min } = Math, D = PI / 180;
 const DEF = new Map(); window.NOUN3D.trim().split('\n').forEach(l => { const a = l.split('|'); a[0].split('=').forEach(w => DEF.set(w, a)); });
 export const nouns = DEF;
@@ -54,7 +54,7 @@ const POSE = {
 };
 /* 把一串積木放進 g；A 收集動作 */
 function make(g, src, A, depth = 0) {
-  const g0 = g; let last = null;   // 前一個人或動物，^ 和 _ 黏在他身上
+  const g0 = g; let last = null, lastF = null;   // 前一個人或動物，^ 和 _ 黏在他身上
   src.split(';').forEach(s => {
     if (s[0] === '+') { const a = s.slice(1).split(' ').map(Number), f = steam(g, a[0], a[1], a[2], 5); A.push(t => f(t, 1)); return; }
     if (s.startsWith('*fire')) { const a = s.split(' '), o = G(g, +a[1], +a[2], +a[3]), d = Array.from({ length: 18 }, (_, i) => ball(.06, B(i % 3 ? hex(a[5]) : '#ffffff'), 0, 0, 0, o)); const ph = +a[1]; A.push(t => { const u = (t * .6 + ph * .3 + 9) % 1; d.forEach((m, i) => { const r = a[4] * (1 - (1 - u) ** 2) * (i % 2 ? 1 : .6), b = i * 2.399; m.position.set(r * cos(b), r * sin(b) - u * u * .3, .2 * sin(i)); m.scale.setScalar(max(.01, 1.3 - u * 1.2)); }); }); return; }
@@ -74,10 +74,19 @@ function make(g, src, A, depth = 0) {
     else if (ty === 'k') m = cone(n[3], n[4], mt(), n[0], n[1], n[2], par, n[5] || 24);
     else if (ty === 't') m = tor(n[3], n[4], mt(), n[0], n[1], n[2], par, n[5] ? n[5] * D : undefined);
     else if (ty === 'l') { const q = []; for (let j = 1; j < n.length; j += 3) q.push([n[j], n[j + 1], n[j + 2]]); m = tube(q, n[0], mt(), par); }
+    else if (ty === 'e' && k[1] === 'N') m = txt(body, n[3], n[4], par, lastF.x + lastF.w / 2 + .1, lastF.y + lastF.h + .2, n[2], '#2a2018');
     else if (ty === 'e') m = txt(body.replace(/_/g, ' '), n[3], n[4], par, n[0], n[1], n[2], col || '#2a2018');
     else if (ty === 'P') { const o = G(g, n[0], +k[6] || 0, n[1]), q = (WHO[body])(o, 0, 0), base = { boy: 1.05, girl: 1, man: 1.25, woman: 1.18, old: 1.18, granny: 1.08, king: 1.25, queen: 1.18 }[body]; if (col) q.top.color.set(col); q.g.scale.setScalar(n[2] * (body === 'man' ? 1.12 : body === 'boy' ? 1.02 : 1.04)); q.y0 = 0; o.rotation.y = (+k[5] || 0) * D; if (!POSE[k[4]]) throw Error('沒有姿勢 ' + k[4]); q.mood(.6); const f = POSE[k[4]](q); A.push(t => f(t)); if (/^(none|wave|up|flex|hold|read|cook|write|walk|run|point|sit|mic|back|salute|hit|sweep|throw|kick|surf)$/.test(k[4])) A.push(t => q.mood(.65, t)); last = q; return; }
     else if (ty === 'A') { const q = pet(g, n[0], 0, n[1], n[2], body, col, n[4] || 1); q.g.rotation.y = (n[3] || 0) * D; const ph = n[0]; A.push(t => { q.run(t + ph, .1, 4); q.head.rotation.z = .08 * sin(t * 1.7 + ph); }); last = q; return; }
     else if (ty === '@') { const o = G(par, n[0], n[3] || 0, n[1]); o.scale.setScalar(n[2]); o.rotation.y = (n[4] || 0) * D; if (BUILT[body]) BUILT[body](o, col || undefined, A); else if (DEF.get(body)[2][0] === '=') { const z = DEF.get(body)[2].slice(1).split(' '); TPL[z[0]](o, z.slice(1), A); } else if (depth < 3) make(o, DEF.get(body)[2], A, depth + 1); return; }
+    else if (ty === 'F') {   // F名字#顏色 x z 大小 y：把整個東西縮放到剛好這麼大，站在 y 上（T 上一個東西的上面、I 放進去、A 飄在上面、C 拿在手上的高度）
+      const nm = body.replace(/_/g, ' '), o = G(g), k2 = G(o), A2 = [], def = DEF.get(nm);
+      if (def[2][0] === '=') { const z = def[2].slice(1).split(' '); TPL[z[0]](k2, z.slice(1), A2); } else make(k2, def[2], A2, depth + 1); A2.forEach(f => f(.6)); o.updateMatrixWorld(true);
+      const b = new T.Box3(), q = new T.Box3(), v = new T.Vector3(), sum = {}; k2.traverse(m => { if (!m.isMesh) return; q.setFromObject(m); b.union(q); q.getSize(v); if (m.material.color && !m.material.map) { const c = m.material.color.getHexString(); sum[c] = (sum[c] || 0) + v.x * v.y + v.x * v.z + v.y * v.z; } });
+      if (col) { const c0 = Object.entries(sum).sort((a, c) => c[1] - a[1])[0]; if (c0) k2.traverse(m => { if (m.isMesh && m.material.color && !m.material.map && m.material.color.getHexString() === c0[0]) { m.material = m.material.clone(); m.material.color.set(col); } }); }
+      const sz = b.getSize(v), cx = (b.min.x + b.max.x) / 2, cz = (b.min.z + b.max.z) / 2, sc = n[2] / max(sz.x, sz.y, sz.z * .8, .01), low = /^(chair|sofa|bed|bench|armchair|bedroom)$/.test(lastF ? lastF.nm : '') ? .5 : 1, top = lastF ? lastF.y + lastF.h * low : 0, y = k[4] === 'T' ? top : k[4] === 'I' ? max(.05, top - sz.y * sc * .4) : k[4] === 'A' ? top + .35 : k[4] === 'C' ? 1.14 - sz.y * sc / 2 : n[3];
+      o.scale.setScalar(sc); k2.position.set(-cx, -b.min.y, -cz); o.position.set(n[0], y, n[1]); lastF = { nm, y, h: sz.y * sc, x: n[0], w: sz.x * sc }; A.push(t => A2.forEach(f => f(t))); return;
+    }
     else throw Error('不認得 ' + s);
     if (rot) { if (rot.length === 1) rot = [rot[0], 0, 0]; m.rotation.set(rot[0] * D, rot[1] * D, rot[2] * D); }
     if (sp === 2) A.push(t => { m.rotation.y = t * 16; }); else if (sp) { const r0 = m.rotation.z, x0 = n[0]; if (ty === 'k') A.push(t => { m.scale.set(1 + .08 * sin(t * 9 + x0), 1 + .18 * sin(t * 11 + x0 * 5), 1); m.position.x = x0 + .05 * sin(t * 7); }); else A.push(t => { m.rotation.z = r0 - t * 12; }); }
@@ -110,3 +119,5 @@ export function scene(g, e, w) {
   return (k, t) => { A.forEach(f => f(t)); piv.rotation.y = has('spin') ? t * .8 : has('fly') ? .5 * sin(t * .7) : sw * sin(t * .9); if (has('beat')) { const u = 1 + .06 * abs(sin(t * 3)); piv.scale.setScalar(u); } piv.position.y = has('bounce') ? .55 * abs(sin(t * 3.4)) : has('fly') ? .12 * sin(t * 2) : 0; };
 }
 SC.n = scene;
+/* 例句的場景（sent3d.js 排好的積木）：登記一個名字，就能用 n:名字 */
+export const def = (k, r) => { DEF.set(k, [k, r.f, r.d]); return 'n:' + k; };

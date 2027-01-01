@@ -127,10 +127,11 @@ select { font-size:17px; padding:6px; border-radius:8px; }
 <script src="noun-data.js"></script>
 <script src="verb-data.js"></script>
 <script src="verb-sent.js"></script>
+<script src="sent3d.js"></script>
 <script src="d3.js"></script>
 <script>
 'use strict';
-const APP_VER = 'v2027.1.1-5';   // 每次修改都要換版號，畫面上看得到，才知道 iPad 載入的是不是新版
+const APP_VER = 'v2027.1.1-6';   // 每次修改都要換版號，畫面上看得到，才知道 iPad 載入的是不是新版
 document.getElementById('ver').textContent = APP_VER;
 const PER = 15;                                                    // 每天新學幾個字
 const ALPHA = (window.GEPT_ELEMENTARY || []).map(([w, pos, zh]) => ({ w, pos, zh, short: zh.split(/[；、]/)[0] }));
@@ -336,8 +337,8 @@ function card() {
       <button class="say" data-full="${esc(x.w)}">🔊 聽發音和意思</button>
       ${oppBox(x.w)}
       ${zhNoMale() ? `<div class="hint" style="margin:6px 0">ⓘ 這台裝置沒有中文男聲，爺爺、哥哥、老師的中文翻譯只能用比較低的聲音。想要真的男聲：設定 → 輔助使用 → 朗讀內容 → 聲音 → 中文，下載男聲（例如 Li-mu）。目前有的中文聲音：${esc(zhVoices().map(v => v.name + '（' + (v.voiceURI || '').split('.').pop() + '）').join('、'))}</div>` : ''}
-      ${ex ? `<div class="ex"><div class="pic">${sentEmoji(ex[0])}</div><div class="who">${personOf(x.w).icon} ${esc(personOf(x.w).name)} 說：</div>${kar(ex[0])}<button class="say sm" data-exline="e:${esc(x.w)}" aria-label="聽這句">🔊</button><small>${kar(ex[1])}</small><button class="say" style="font-size:16px;padding:6px 12px;margin:8px 0 0" data-exfull="${esc(x.w)}">🔊 聽例句＋中文</button></div>
-      <div class="ex"><div class="pic">${dialogPic(x.w)}</div><div class="who">問　${personOf(x.w).icon} ${esc(personOf(x.w).name)}</div>${kar(ex[2])}<button class="say sm" data-exline="q:${esc(x.w)}" aria-label="聽問題">🔊</button><small>${kar(ex[3])}</small>
+      ${ex ? `<div class="ex">${sentBox(x.w, 'e', sentEmoji(ex[0]))}<div class="who">${personOf(x.w).icon} ${esc(personOf(x.w).name)} 說：</div>${kar(ex[0])}<button class="say sm" data-exline="e:${esc(x.w)}" aria-label="聽這句">🔊</button><small>${kar(ex[1])}</small><button class="say" style="font-size:16px;padding:6px 12px;margin:8px 0 0" data-exfull="${esc(x.w)}">🔊 聽例句＋中文</button></div>
+      <div class="ex">${sentBox(x.w, 'a', dialogPic(x.w))}<div class="who">問　${personOf(x.w).icon} ${esc(personOf(x.w).name)}</div>${kar(ex[2])}<button class="say sm" data-exline="q:${esc(x.w)}" aria-label="聽問題">🔊</button><small>${kar(ex[3])}</small>
         <div class="who">答　${answererOf(x.w).icon} ${esc(answererOf(x.w).name)}</div>${kar(ex[4])}<button class="say sm" data-exline="a:${esc(x.w)}" aria-label="聽回答">🔊</button><small>${kar(ex[5])}</small>
         <button class="say" style="font-size:16px;padding:6px 12px;margin:8px 0 0" data-exqa="${esc(x.w)}">🔊 聽問答</button></div>` : ''}
     </section>

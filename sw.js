@@ -1,4 +1,4 @@
-const CACHE = 'gept15-practice-v21';
+const CACHE = 'gept15-practice-v22';
 const FILES = [
   './',
   'index.html',
@@ -12,9 +12,10 @@ const FILES = [
   'noun-data.js',
   'verb-data.js',
   'verb-sent.js',
+  'sent3d.js',
   'd3.js',
-  'noun3d.js?v=2',
-  'opp3d.js?v=2',
+  'noun3d.js?v=3',
+  'opp3d.js?v=3',
   'three.module.min.js',
   'gept-order.js',
   'gept15-icon-180.png',
