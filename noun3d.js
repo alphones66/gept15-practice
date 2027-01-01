@@ -1,5 +1,5 @@
 /* 名詞 3D 圖：把 noun-data.js 的積木文字變成會動的 3D（three.js r160，畫布在 opp3d.js）。場景名稱：n:單字 */
-import { SC, kit } from './opp3d.js?v=8';
+import { SC, kit } from './opp3d.js?v=9';
 const { T, PI, mix, M, B, add, G, ball, box, cyl, cone, tor, tube, txt, C, WHO, pet, bird, turtle, appl, tree, house, cloud, sunO, table, chair, crate, car, gift, rainO, steam, heart, bugO } = kit, { sin, cos, abs, max, min } = Math, D = PI / 180;
 const DEF = new Map(); window.NOUN3D.trim().split('\n').forEach(l => { const a = l.split('|'); a[0].split('=').forEach(w => DEF.set(w, a)); });
 export const nouns = DEF, talk = { who: -1, hoot: -9999 };   // talk.who：正在說話的人（0 問的人、1 答的人、-1 沒有人）
@@ -158,7 +158,7 @@ function use(p, nm, size, kind, A0, depth, ph = 0) {
   const src = DEF.get(nm)[2].split(';').filter(s => !/^\+|,-50$/.test(s)).join(';'), key = '手' + nm; DEF.set(key, [key, '', src]); make(q, `F${key.replace(/ /g, '_')} 0 0 ${size} 0`, A, depth + 1); q.position.y = -.1;
   if (kind === 'fork') { const s = G(up), on = G(s, 0, .33, 0); cyl(.014, .014, .26, '#c8ccd4', 0, .12, 0, s); box(.09, .025, .02, '#c8ccd4', 0, .26, 0, s); [-.036, 0, .036].forEach(x => box(.014, .09, .016, '#c8ccd4', x, .31, 0, s)); ball(.055, '#ffe2a8', 0, 0, 0, on, 1.1, .8, 1); ball(.05, '#ff9dbb', 0, .035, 0, on, 1.1, .5, 1); it.position.set(-.03, .42, .58); const dir = new T.Vector3(), Y = new T.Vector3(0, 1, 0);
     A.push(t => { const u = ss3(cyc(t, 2.8)); arm(0, -1.2, .4); arm(1, mix(-1.75, -2.14, u), mix(-.3, -.23, u)); s.position.set(mix(.13, .16, u), mix(.68, .8, u), mix(.52, .48, u)); dir.set(0, mix(.42, .87, u), mix(.56, .36, u)).sub(s.position).normalize(); s.quaternion.setFromUnitVectors(Y, dir); on.visible = u > .05 && (t % 2.8) < 1.8; p.mood(u > .8 ? 1 : .7, t); }); return; }
-  if (kind === 'bite') { A.push(t => { const u = ss3(cyc(t, 3)); arm(0, -.1, -.14); arm(1, mix(-1.2, -2.15, u), mix(-.3, -.42, u)); it.position.set(mix(.13, .05, u), mix(.44, .8, u), mix(.52, .47, u)); p.mood(u > .8 ? (sin(t * 12) > 0 ? 1 : .6) : .8, t); }); return; }
+  if (kind === 'bite') { A.push(t => { const u = ss3(cyc(t, 3)); arm(0, -.1, -.14); arm(1, mix(-1.2, -2.15, u), mix(-.3, -.42, u)); const fw = Math.max(0, size - .3) * .45; it.position.set(mix(.13, .05, u), mix(.44, .8, u), mix(.52, .47, u) + fw); p.mood(u > .8 ? (sin(t * 12) > 0 ? 1 : .6) : .8, t); }); return; }
   it.position.set(-.03, .46, .5); const s = G(up), bit = ball(.045, nm === 'rice' ? '#ffffff' : '#ffd070', 0, .3, 0, s), dir = new T.Vector3(), Y = new T.Vector3(0, 1, 0);
   if (kind === 'spoon') { cyl(.013, .013, .28, '#c8ccd4', 0, .14, 0, s); ball(.05, '#c8ccd4', 0, .29, 0, s, 1, 1.2, .45); } else [-.018, .018].forEach(x => cyl(.011, .009, .42, '#a05a2a', x, .1, 0, s));
   A.push(t => { const u = ss3(cyc(t, 2.8)); arm(0, -1.3, .45); arm(1, mix(-1.95, -2.14, u), mix(-.29, -.23, u)); s.position.set(mix(.13, .16, u), mix(.77, .82, u), mix(.5, .47, u)); dir.set(mix(0, 0, u), mix(.56, .87, u), mix(.5, .33, u)).sub(s.position).normalize(); s.quaternion.setFromUnitVectors(Y, dir); bit.visible = u > .05 && (t % 2.8) < 1.8; p.head.rotation.x = mix(.16, .05, u); p.mood(u > .8 ? 1 : (sin(t * 11) > 0 ? .9 : .5), t); });
