@@ -1,4 +1,4 @@
-const CACHE = 'gept15-practice-v18';
+const CACHE = 'gept15-practice-v19';
 const FILES = [
   './',
   'index.html',
@@ -8,6 +8,12 @@ const FILES = [
   'gept-emoji.js',
   'lesson-data.js',
   'lesson.js',
+  'opp-data.js',
+  'noun-data.js',
+  'd3.js',
+  'noun3d.js?v=1',
+  'opp3d.js?v=1',
+  'three.module.min.js',
   'gept-order.js',
   'gept15-icon-180.png',
   'gept15-icon-192.png',

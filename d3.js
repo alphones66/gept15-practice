@@ -1,0 +1,85 @@
+'use strict';
+/* 單字卡的 3D 圖：名詞 3D 圖、相反詞（兩邊會變來變去）、相反詞大集合和小測驗。用到 index.html 的 $app、esc、kar、speakParts、shuffle… */
+const OPP = (() => {
+  const list = window.OPP_DATA.trim().split('\n').map(l => { const a = l.split('|'), two = a[0][0] === '='; return { sc: a[0].replace('=', ''), two, w: [a[1], a[3]], z: [a[2], a[4]], en: [a[5], a[7]], zh: [a[6], a[8]] }; }), by = new Map();
+  list.forEach((p, i) => p.w.forEach((w, s) => { if (!by.has(w)) by.set(w, []); by.get(w).push({ p: i, s }); }));
+  return { list, by };
+})();
+const NOUN3 = new Set(window.NOUN3D.trim().split('\n').flatMap(l => l.split('|')[0].split('=')));
+const D3 = { mod: null, h: null, p: 0, s: 0, auto: 0, q: null, k: 0 };
+document.head.insertAdjacentHTML('beforeend', `<style>
+.d3{width:100%;max-width:420px;aspect-ratio:4/3;margin:0 auto 8px;border-radius:16px;overflow:hidden;background:#fdf3df;display:flex;align-items:center;justify-content:center;font-size:64px}
+.d3 canvas,.d3 img{display:block;width:100%;height:100%;border-radius:16px}
+.opp{margin:14px 0 4px;padding:12px;border:3px solid #ffd3a8;border-radius:18px;background:#fffaf2}.opp h3{margin:0 0 8px;font-size:19px}
+.opp2{display:flex;gap:10px;max-width:420px;margin:0 auto}.opp2 button{flex:1;min-width:0;padding:10px 4px;border:3px solid #e6d8c6;border-radius:14px;background:#fff;font:inherit;color:#3a2a1a;cursor:pointer}
+.opp2 b{display:block;font-size:24px;overflow-wrap:anywhere}.opp2 span{font-size:16px}.opp2 button.on{border-color:#ef6c1f;background:#ffeeda}
+.opps{margin:10px 0 0;min-height:62px;font-size:20px}.opps small{display:block;font-size:16px;color:#7a5a40}
+.oppt{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:8px}.oppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.oppl button,.oppt button{padding:10px 8px;border:2px solid #f1d9bf;border-radius:12px;background:#fff;font:inherit;font-size:16px;color:#3a2a1a;cursor:pointer}.oppt button.on{background:#ffeeda;border-color:#ef6c1f}
+.oppl small{display:block;color:#7a5a40}</style>`);
+const d3Load = () => D3.mod || (D3.mod = import('./noun3d.js?v=1').then(() => import('./opp3d.js?v=1')).catch(e => { D3.mod = null; throw e; }));
+async function d3Mount(name, side = 0) {   // 打不開 3D 時，留著原本的表情圖
+  const el = document.querySelector('.d3'), k = ++D3.k; D3.h = null; if (!el) return;
+  try { const m = await d3Load(); if (k !== D3.k || !el.isConnected) return; const h = m.mount(el, name); h.side(side, true); D3.h = h; h.side(D3.s); } catch (e) { console.warn('3D 打不開', e); }
+}
+const d3Top = (w, emo) => !OPP.by.has(w) && NOUN3.has(w) ? `<div class="d3" role="img" aria-label="${esc(w)} 的 3D 圖">${emo}</div>` : `<div class="emo">${emo}</div>`;
+function oppBody(i) {
+  const p = OPP.list[i], b = s => `<button data-d3="side:${s}" aria-pressed="false"><b>${esc(p.w[s])}</b><span>${esc(p.z[s])}</span></button>`;
+  return `<div class="d3" role="img" aria-label="${esc(p.w[0])} 和 ${esc(p.w[1])} 的 3D 圖">${PIC[p.w[D3.s]] || ''}</div><div class="opp2">${b(0)}${b(1)}</div><div class="opps"></div><button class="say" data-d3="both" style="font-size:17px;padding:8px 14px">🔊 兩個一起念</button>`;
+}
+function oppBox(w) {
+  const L = OPP.by.get(w); if (!L) return ''; D3.p = L[0].p; D3.s = L[0].s;
+  return `<div class="opp"><h3>${OPP.list[D3.p].two ? '👫 一對的字' : '↔️ 相反詞'}<small style="font-weight:normal;color:#8a6a50">　按一按，看圖、聽聲音</small></h3>${L.length > 1 ? `<div class="oppt">${L.map((o, j) => `<button data-d3="tab:${o.p}:${o.s}" class="${j ? '' : 'on'}">${esc(OPP.list[o.p].w.join(' ↔ '))}</button>`).join('')}</div>` : ''}<div id="oppBody">${oppBody(D3.p)}</div></div>`;
+}
+function oppSide(s) {
+  D3.s = s; const p = OPP.list[D3.p]; if (D3.h) D3.h.side(s);
+  document.querySelectorAll('.opp2 button').forEach((b, i) => { b.classList.toggle('on', i === s); b.setAttribute('aria-pressed', i === s); });
+  const o = document.querySelector('.opps'); if (o) o.innerHTML = `${kar(p.en[s])}<small>${kar(p.zh[s])}</small>`;
+}
+function oppAuto() {   // 還沒按之前，自己在兩邊變來變去
+  clearInterval(D3.auto); const el = document.querySelector('.opp2'); if (!el) return;
+  D3.auto = setInterval(() => { if (!el.isConnected) { clearInterval(D3.auto); return; } if (!document.hidden && D3.h) oppSide(1 - D3.s); }, 4200);
+}
+function oppGo() { const s = D3.s; oppSide(s); d3Mount(OPP.list[D3.p].sc, s); oppAuto(); }
+function d3Start(w) { clearInterval(D3.auto); if (OPP.by.has(w)) oppGo(); else if (NOUN3.has(w)) { D3.s = 0; d3Mount('n:' + w); } }
+const oppSay = s => { const p = OPP.list[D3.p]; return [{ t: p.w[s], lang: 'en', who: LVOICE }, { t: p.z[s], lang: 'zh', who: LVOICE }]; };
+
+// ---------- 相反詞大集合、小測驗 ----------
+function oppHome() {
+  return `<section class="box"><h2>↔️ 相反詞（3D 動態圖）</h2><div class="hint">亮亮的 bright、暗暗的 dark。一共 ${OPP.list.length} 組，看圖就懂。</div><button class="big blue" data-d3="list">相反詞大集合<small>每一組都有會動的 3D 圖</small></button><button class="big green" data-d3="quiz">相反詞小測驗<small>10 題，看 3D 圖選答案</small></button></section>`;
+}
+function oppList() {
+  hush(); clearInterval(D3.auto);
+  const g = two => OPP.list.map((p, i) => p.two === two ? `<button data-d3="open:${i}"><b>${esc(p.w[0])} ↔ ${esc(p.w[1])}</b><small>${esc(p.z[0])}、${esc(p.z[1])}</small></button>` : '').join('');
+  $app.innerHTML = `<section class="box"><h2>↔️ 相反詞大集合</h2><div class="oppl">${g(false)}</div></section><section class="box"><h2>👫 一對的字</h2><div class="oppl">${g(true)}</div></section><button class="big alt" data-act="home">🏠 回今天的步驟</button>`; scrollTo(0, 0);
+}
+function oppOpen(i) {
+  hush(); D3.p = i; D3.s = 0; const n = OPP.list.length;
+  $app.innerHTML = `<section class="box card"><div class="qnum">第 ${i + 1} / ${n} 組</div><div class="opp"><h3>${OPP.list[i].two ? '👫 一對的字' : '↔️ 相反詞'}</h3><div id="oppBody">${oppBody(i)}</div></div></section><div class="nav"><button class="big alt" style="text-align:center" data-d3="open:${(i + n - 1) % n}">◀ 上一組</button><button class="big" style="text-align:center" data-d3="open:${(i + 1) % n}">下一組 ▶</button></div><button class="big alt" data-d3="list">📋 回大集合</button>`; scrollTo(0, 0); oppGo();
+}
+function oppQuiz() {
+  const day = new Set(dayWords(getView()).map(x => x.w)), all = OPP.list.map((p, i) => i).filter(i => !OPP.list[i].two), mine = all.filter(i => OPP.list[i].w.some(w => day.has(w)));
+  const pick = [...new Set([...shuffle(mine.slice()).slice(0, 5), ...shuffle(all.slice())])].slice(0, 10);   // 先出今天的字
+  D3.q = { i: 0, right: 0, list: pick.map((p, j) => { const o = OPP.list[p], s = Math.random() < .5 ? 0 : 1, kind = j % 2, a = kind ? o.w[1 - s] : o.w[s], bad = new Set(OPP.by.get(o.w[s]).concat(OPP.by.get(o.w[1 - s])).flatMap(x => OPP.list[x.p].w)), z = new Set(o.z), w = []; shuffle(all.slice()).forEach(x => { const q = OPP.list[x]; if (w.length < 2 && q.sc.split(':')[0] !== o.sc.split(':')[0] && !bad.has(q.w[s]) && !z.has(q.z[s]) && !w.includes(q.w[s])) w.push(q.w[s]); }); return { p, s, kind, a, opts: shuffle([...w, ...(kind ? [a] : [a, o.w[1 - s]])]) }; }) }; oppAsk();
+}
+function oppAsk() {
+  hush(); clearInterval(D3.auto); const Q = D3.q, q = Q.list[Q.i], o = OPP.list[q.p]; D3.p = q.p; D3.s = q.s; q.done = false;
+  $app.innerHTML = `<section class="box card"><div class="qnum">相反詞小測驗　第 ${Q.i + 1} / ${Q.list.length} 題</div><div class="d3">${PIC[o.w[q.s]] || ''}</div><div class="qtext">${q.kind ? `<b>${esc(o.w[q.s])}</b>（${esc(o.z[q.s])}）的相反詞是？` : `看圖：「${esc(o.zh[q.s])}」<br>是哪一個字？`}</div><div class="opts">${q.opts.map(w => `<button class="opt" data-d3="ans:${esc(w)}">${esc(w)}</button>`).join('')}</div><div id="oppFb"></div></section><button class="big alt" data-act="home">🏠 回今天的步驟</button>`; scrollTo(0, 0); d3Mount(o.sc, q.s);
+}
+function oppAns(w) {
+  const Q = D3.q, q = Q.list[Q.i], o = OPP.list[q.p], ok = w === q.a; if (q.done) return; q.done = true; if (ok) Q.right++;
+  document.querySelectorAll('.opt').forEach(b => { b.disabled = true; if (b.textContent === q.a) b.classList.add('right'); else if (b.textContent === w) b.classList.add('wrong'); });
+  const s = q.kind ? 1 - q.s : q.s; D3.s = s; if (D3.h) D3.h.side(s);
+  document.getElementById('oppFb').innerHTML = `<div class="msg">${ok ? '⭐ 答對了，好棒！' : `答案是 ${esc(q.a)}，再看一次圖就記住了。`}</div><div class="opps">${esc(o.w[0])} ${esc(o.z[0])} ↔ ${esc(o.w[1])} ${esc(o.z[1])}<br>${kar(o.en[s])}<small>${kar(o.zh[s])}</small></div><button class="big" data-d3="next" style="text-align:center">${Q.i < Q.list.length - 1 ? '下一題 ▶' : '看成績 ✔'}</button>`;
+  speakParts([...oppSay(s), { t: o.en[s], lang: 'en', who: LVOICE }, { t: o.zh[s], lang: 'zh', who: LVOICE }]);
+}
+function oppNext() {
+  const Q = D3.q; if (++Q.i < Q.list.length) return oppAsk(); hush();
+  $app.innerHTML = `<section class="box card"><div class="emo">🏆</div><div class="msg">做完了！答對 ${Q.right} / ${Q.list.length} 題</div><div class="hint" style="text-align:center">${Q.right === Q.list.length ? '全部答對，太厲害了！' : '做完就很棒，想再玩可以再玩一次。'}</div></section><button class="big green" data-d3="quiz">🔁 再玩一次</button><button class="big blue" data-d3="list">📋 看相反詞大集合</button><button class="big alt" data-act="home">🏠 回今天的步驟</button>`; scrollTo(0, 0);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-d3]'); if (!b) return; const [k, a, c] = b.dataset.d3.split(':');
+  if (k === 'side') { clearInterval(D3.auto); const s = +a, p = OPP.list[D3.p]; oppSide(s); speakParts([...oppSay(s), { t: p.en[s], lang: 'en', who: LVOICE }, { t: p.zh[s], lang: 'zh', who: LVOICE }]); }
+  else if (k === 'both') { clearInterval(D3.auto); oppSide(0); speakParts([...oppSay(0), ...oppSay(1)]); const n = D3.p; setTimeout(() => { if (D3.p === n && D3.s === 0 && document.querySelector('.opp2')) oppSide(1); }, 2600); }
+  else if (k === 'tab') { hush(); D3.p = +a; D3.s = +c; document.querySelectorAll('.oppt button').forEach(x => x.classList.toggle('on', x === b)); document.getElementById('oppBody').innerHTML = oppBody(D3.p); oppGo(); }
+  else if (k === 'list') oppList(); else if (k === 'open') oppOpen(+a); else if (k === 'quiz') oppQuiz(); else if (k === 'ans') oppAns(a); else if (k === 'next') oppNext();
+});
