@@ -93,6 +93,23 @@ select { font-size:17px; padding:6px; border-radius:8px; }
 .bank .stile:disabled { opacity:.2; }
 .mk { width:100%; padding:12px; border:2px solid #f1d9bf; border-radius:12px; font-size:20px; }
 .mkhint { margin-top:8px; padding:10px 12px; background:#fff9ed; border-radius:12px; font-size:16px; line-height:1.6; }
+/* 短文、句型、考試 */
+.ls-bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:10px 0; position:sticky; top:54px; background:#fff; padding:6px 0; z-index:5; }
+.ls-s { display:flex; gap:12px; align-items:center; padding:12px 8px; border-top:1px solid #f0e0d2; cursor:pointer; border-radius:12px; }
+.ls-s.now { background:#fff6e6; outline:3px solid #ffc46b; }
+.ls-p { font-size:34px; width:96px; text-align:center; line-height:1.25; flex:none; }
+.ls-t { flex:1; min-width:0; }
+.ls-en { font-size:23px; line-height:1.55; }
+.ls-zh { font-size:18px; color:#8a6a50; line-height:1.5; }
+.nozh .ls-zh { display:none; }
+.tw { border-bottom:3px solid var(--orange); font-weight:bold; }
+.ls-why { font-size:17px; color:#5d4a00; background:#fff9ed; border-radius:10px; padding:6px 10px; margin-top:6px; }
+.ls-f { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:12px; font-size:20px; }
+.ls-f span { background:#e3f2fd; border:2px solid #90caf9; border-radius:12px; padding:6px 12px; font-weight:bold; }
+.ls-f i { font-style:normal; color:#8a6a50; }
+.ls-x { margin-top:14px; font-size:21px; line-height:1.8; }
+.ls-x s { color:#b26a00; }
+.ls-bad { border-top:1px solid #f0e0d2; padding:10px 0; font-size:21px; }
 </style>
 </head>
 <body>
@@ -104,9 +121,11 @@ select { font-size:17px; padding:6px; border-radius:8px; }
 <script src="gept-emoji.js"></script>
 <script src="gept-order.js"></script>
 <script src="zhm-index.js"></script>
+<script src="lesson-data.js"></script>
+<script src="lesson.js"></script>
 <script>
 'use strict';
-const APP_VER = 'v2026.10.30-1';   // 每次修改都要換版號，畫面上看得到，才知道 iPad 載入的是不是新版
+const APP_VER = 'v2027.1.1-1';   // 每次修改都要換版號，畫面上看得到，才知道 iPad 載入的是不是新版
 document.getElementById('ver').textContent = APP_VER;
 const PER = 15;                                                    // 每天新學幾個字
 const ALPHA = (window.GEPT_ELEMENTARY || []).map(([w, pos, zh]) => ({ w, pos, zh, short: zh.split(/[；、]/)[0] }));
@@ -258,8 +277,9 @@ function home() {
       ${step('practice', '② 練習', '選選看、拼拼看，答錯也沒關係', 'practice')}
       ${step('test', '③ 測驗', p.test != null ? `上次 ${p.test} 分（共 ${ws0.length} 題）` : `${ws0.length} 題，做完就完成今天`, 'test')}
     </section>
+    ${lessonHome(v)}
     <section class="box">
-      <h2>④ 例句練習（多練習）</h2>
+      <h2>⑦ 例句練習（多練習）</h2>
       <div class="hint">每個句子由不同的人說：男生、女生、老人、小孩。</div>
       <button class="big green" data-act="sent" data-mode="mix">🎲 例句綜合練習<small>${ws0.length} 題，四種題型輪流出</small></button>
       <button class="big alt" data-act="sent" data-mode="order">🧩 例句重組<small>看中文，把單字排成句子</small></button>
@@ -468,7 +488,7 @@ function records() {
     </section>
     <section class="box">
       <h2>測驗記錄</h2>
-      ${tests.length ? `<table><tr><th>日期</th><th>第幾天</th><th>種類</th><th>分數</th></tr>${tests.slice(0, 40).map(t => `<tr><td>${esc(t.date)}</td><td>${t.kind === 'test' ? '第 ' + t.day + ' 天' : '—'}</td><td>${t.kind === 'test' ? '測驗' : '複習'}</td><td>${t.right} / ${t.total}</td></tr>`).join('')}</table>` : '<div class="hint">還沒有測驗。</div>'}
+      ${tests.length ? `<table><tr><th>日期</th><th>第幾天</th><th>種類</th><th>分數</th></tr>${tests.slice(0, 40).map(t => `<tr><td>${esc(t.date)}</td><td>${t.kind !== 'review' ? '第 ' + t.day + ' 天' : '—'}</td><td>${t.kind === 'test' ? '測驗' : t.kind === 'exam' ? '考試' : '複習'}</td><td>${t.right} / ${t.total}</td></tr>`).join('')}</table>` : '<div class="hint">還沒有測驗。</div>'}
     </section>
     <section class="box">
       <h2>要再練的字（${again.length}）</h2>
@@ -496,7 +516,7 @@ function csvPractice() {
 function csvQuiz() {
   const rows = [['日期時間', '種類', '第幾天', '單字', '題型', '對錯', '作答']];
   const TN = { zh: '看英文選中文', listen: '聽音選字', spell: '拼字' };
-  quiz.data.tests.forEach(t => t.items.forEach(i => rows.push([t.id, t.kind === 'test' ? '測驗' : '複習', t.day, i.w, TN[i.type] || i.type, i.ok ? '對' : '錯', i.ans])));
+  quiz.data.tests.forEach(t => t.items.forEach(i => rows.push([t.id, t.kind === 'test' ? '測驗' : t.kind === 'exam' ? '考試' : '複習', t.day, i.w, TN[i.type] || i.type, i.ok ? '對' : '錯', i.ans])));
   download('gept15-測驗記錄-' + today() + '.csv', csv(rows));
 }
 
