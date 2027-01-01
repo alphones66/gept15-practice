@@ -1,4 +1,4 @@
-/* 今日短文（前 30 天，配合「課本常用字優先」的順序）和國中句型 30 個。改完跑 node ../tools/lesson_check.cjs
+/* 今日短文（前 85 天，配合「課本常用字優先」的順序）和國中句型 30 個。改完跑 node ../tools/lesson_check.cjs
    短文：@天|英文標題|中文標題；一行一句「圖|英文|中文」；? 開頭是閱讀題「?問題|中文|對的|錯的|錯的|答案在第幾句」
    句型：@名稱|說明|公式（＋ 分開）|錯的寫法|對的寫法；一行一句「英文（[ ] 是空格）|中文|錯的選項／分開|為什麼」 */
 window.LESSON_STORY = `
@@ -339,6 +339,676 @@ window.LESSON_STORY = `
 ?When did Tina start the course?|Tina 什麼時候開始上課？|In February.|In June.|In December.|2
 ?How much was the cup?|杯子多少錢？|One hundred dollars.|Ten dollars.|Two hundred dollars.|6
 ?What does Tina want to learn in June?|Tina 六月想學什麼？|To surf.|To cook.|To draw.|7
+@31|Guava Ice|芭樂冰
+🔬⛰️|Our science team goes to a pond on a hill once a month.|我們科學隊一個月去一次山丘上的池塘。
+🙈|"Close your eyes," Ken says.|「閉上你的眼睛。」Ken 說。
+❓🍪|"I have a snack. Can you guess?"|「我有一個點心，你猜得到嗎？」
+🍧😲|"I can't believe it! It is guava ice!" I say.|「我真不敢相信！是芭樂冰！」我說。
+⚠️🧹|"If you drop it, you must mop the floor."|「如果你弄掉了，就要拖地。」
+🏠🧹|At home, I mop the living room.|在家裡，我拖客廳的地。
+🛁🧽|Ken cleans the bathroom.|Ken 打掃浴室。
+?What snack does Ken have?|Ken 有什麼點心？|Guava ice.|Cookies.|Hot tea.|4
+?How often do we go to the pond?|我們多久去一次池塘？|Once a month.|Every day.|Once a year.|1
+?Who cleans the bathroom?|誰打掃浴室？|Ken.|Mom.|The teacher.|7
+@32|The Art Test|美術考試
+🏫🏢|My sister goes to a junior high school near a tall building.|我姊姊念的國中在一棟高高的大樓附近。
+🎨📝|Today she has an art test.|今天她有美術考試。
+👋🐾|"Hello, everyone! Draw an animal," the teacher says.|「大家好！畫一隻動物。」老師說。
+🦊🧺|She draws a fox inside a basket.|她畫了一隻在籃子裡的狐狸。
+👄|The fox has a blue blanket and a red mouth.|狐狸有藍色的毯子和紅色的嘴巴。
+🦓|Her friend draws a zebra without any color.|她的朋友畫了一隻沒有顏色的斑馬。
+⏰|"Hurry! It is time!"|「快一點！時間到了！」
+👍🏸|"They are fine. Sometimes I play badminton after a test," the teacher says.|「畫得不錯。我有時候考完試會打羽球。」老師說。
+?What test does she have?|她考什麼？|An art test.|A math test.|An English test.|2
+?Where is the fox?|狐狸在哪裡？|Inside a basket.|Under a tree.|On a bed.|4
+?What does her friend draw?|她的朋友畫什麼？|A zebra.|A dog.|A fish.|6
+@33|The Monkey and the Key|猴子和鑰匙
+9️⃣🥵|It is nine, and we are outside in the heat.|現在九點，我們在炎熱的戶外。
+🔧🔑|Dad needs a tool and a yellow key to open the box.|爸爸需要一個工具和一把黃色鑰匙來開箱子。
+🧂🍬|Both salt and sugar are in the box.|鹽和糖都在箱子裡。
+🍳⏰|We spend one hour on lunch.|我們花一個小時做午餐。
+🐒|However, a monkey comes to climb on the table.|可是，有一隻猴子來爬上桌子。
+🐒🔑|It takes the key!|牠拿走了鑰匙！
+🙋|A kind person helps us find it.|一個好心的人幫我們找到了。
+📜😆|"We need a law: No monkeys here!" Dad says.|「我們需要一條法律：猴子不能來！」爸爸說。
+?What color is the key?|鑰匙是什麼顏色？|Yellow.|Red.|Black.|2
+?What is in the box?|箱子裡有什麼？|Salt and sugar.|Rice and eggs.|Books.|3
+?What does the monkey take?|猴子拿走什麼？|The key.|The lunch.|The salt.|6
+@34|Save the Paper|節省紙張
+🍂🏫|In October, our school has a special program.|十月，我們學校有一個特別的活動。
+🗑️📄|We collect trash and save paper.|我們收集垃圾、節省紙張。
+📦🚪|We set a brown box by the side of the door.|我們在門的旁邊放一個棕色的箱子。
+🍔❌|"Don't put food in it. That is wrong," I say.|「不要把食物放進去，那是錯的。」我說。
+🌧️🧼|After the rain, we wash many bottles.|雨停之後，我們洗了很多瓶子。
+😵|It feels like a million bottles!|感覺好像有一百萬個瓶子！
+🍪🎁|Our teacher gives us a package of yummy cookies.|老師給我們一包好吃的餅乾。
+🦉👍|"You are wise students," she says.|「你們是有智慧的學生。」她說。
+?When is the program?|活動在什麼時候？|In October.|In May.|In July.|1
+?What color is the box?|箱子是什麼顏色？|Brown.|White.|Green.|3
+?What does the teacher give us?|老師給我們什麼？|Cookies.|Bottles.|Paper.|7
+@35|Grandmother's Field|奶奶的田
+👵🌾|My grandmother is a farmer.|我奶奶是農夫。
+📅🌱|She works in the field from March to September.|她從三月到九月都在田裡工作。
+🌅5️⃣|The sun begins to rise at five.|太陽五點開始升起。
+😫💡|I wake up because the light is bright.|我醒來，因為光線很亮。
+🐇⬆️|A rabbit can jump very high there.|那裡有一隻兔子可以跳很高。
+🦷🍉|I have a bad tooth, but I still eat watermelon.|我有一顆蛀牙，但我還是吃西瓜。
+😢👋|I hate to leave.|我不想離開。
+📱❌🖊️|She has no cellphone, so I write to her with a pen.|她沒有手機，所以我用筆寫信給她。
+?What does my grandmother do?|我奶奶做什麼工作？|She is a farmer.|She is a nurse.|She is a teacher.|1
+?When does the sun rise?|太陽幾點升起？|At five.|At seven.|At nine.|3
+?Why do I write to her with a pen?|我為什麼用筆寫信給她？|She has no cellphone.|She likes my pen.|She is a teacher.|8
+@36|Grandfather's Garden|爺爺的花園
+👴👕|My grandfather wears a blue shirt.|我爺爺穿一件藍色襯衫。
+📅🌅|Every Wednesday, he gets up early.|每個星期三，他很早起床。
+☀️|The sun begins to shine.|太陽開始發光。
+🌷2️⃣|He walks in the garden twice a day.|他一天在花園散步兩次。
+🌹💐|There are forty red flowers and fifty white ones.|有四十朵紅花和五十朵白花。
+🪑|Then he takes a rest on a chair.|然後他在椅子上休息。
+🛝|I play on the slide.|我玩溜滑梯。
+🗣️|"Come here," he says in a soft voice.|「過來。」他用輕柔的聲音說。
+?What color is his shirt?|他的襯衫是什麼顏色？|Blue.|Red.|White.|1
+?How often does he walk in the garden?|他多久在花園散步一次？|Twice a day.|Once a week.|Twice a year.|4
+?How many red flowers are there?|有幾朵紅花？|Forty.|Fifty.|Four.|5
+@37|A Christmas Hunt|聖誕節尋寶
+🎄🥶|It is Christmas, and the weather is cold.|今天是聖誕節，天氣很冷。
+👦1️⃣4️⃣|My brother is fourteen, and I am fifteen.|我弟弟十四歲，我十五歲。
+🥣🧈|We mix flour and butter in a pan.|我們在平底鍋裡混合麵粉和奶油。
+🥞|"It should be thin," I explain.|「它應該要薄薄的。」我解釋。
+🚗🚗|Dad is late because of the traffic.|爸爸因為塞車遲到了。
+⏰8️⃣|We wait until eight.|我們等到八點。
+🎁🙈|We hide a few gifts, and Dad has to hunt for them.|我們藏了幾個禮物，爸爸要去找。
+🤕😆|"Don't hit your head!" we say.|「不要撞到頭喔！」我們說。
+?How old is my brother?|我弟弟幾歲？|Fourteen.|Fifteen.|Eight.|2
+?Why is Dad late?|爸爸為什麼遲到？|Because of the traffic.|Because he is sick.|Because of the rain.|5
+?What does Dad have to do?|爸爸要做什麼？|Hunt for gifts.|Make a cake.|Wash the pan.|7
+@38|A Halloween Sheep|萬聖節的綿羊
+🎃🏫|It is Halloween at my sister's elementary school.|我妹妹的小學在過萬聖節。
+🚌💺|We ride the bus and find a seat.|我們搭公車，找到一個座位。
+🐑|She is a sheep with a round face.|她扮成一隻圓臉的綿羊。
+😴💧|"I am a lazy sheep, and I am thirsty," she says.|「我是一隻懶惰的羊，我口渴了。」她說。
+🏀🏮|They play a Chinese game on the basketball court.|他們在籃球場玩一個中國遊戲。
+1️⃣🏆|She gets one point with her foot.|她用腳得到一分。
+🥪💵|She wins a sandwich. It is not expensive, but it is good.|她贏了一個三明治。它不貴，但是很好吃。
+🛁|At home, she takes a hot bath.|回到家，她洗了熱水澡。
+?What is my sister on Halloween?|萬聖節我妹妹扮成什麼？|A sheep.|A cat.|A tiger.|3
+?How do we go to school?|我們怎麼去學校？|By bus.|By car.|We walk.|2
+?What does she win?|她贏了什麼？|A sandwich.|A hat.|A book.|7
+@39|The Boy by the Gate|校門旁的男孩
+🏫👩👨|Mrs. Wang and her husband live by the school gate.|王太太和她先生住在校門旁邊。
+🔊📅|On Thursday, the street is noisy.|星期四，街上很吵。
+👦7️⃣|Their son is in the seventh grade.|他們的兒子念七年級。
+🎠📺❌|He seldom plays on the swing. He does not watch TV, either.|他很少盪鞦韆，也不看電視。
+✏️🐯|He draws a fat tiger with a pencil.|他用鉛筆畫一隻胖老虎。
+🖼️|He puts the picture on the shelf.|他把圖放在架子上。
+💻🎵|Then he uses the computer to download a song.|然後他用電腦下載一首歌。
+🕚🛏️|The clock says eleven. It is time for bed.|時鐘顯示十一點，該睡覺了。
+?Where do they live?|他們住在哪裡？|By the school gate.|In the park.|By the sea.|1
+?What does the boy draw?|男孩畫什麼？|A tiger.|A dog.|A house.|5
+?What time does he go to bed?|他幾點睡覺？|At eleven.|At ten.|At seven.|8
+@40|A Holiday Lunch|節日的午餐
+🦃🇺🇸|Thanksgiving is a big holiday in the USA. Easter is a holiday, too.|感恩節是美國的大節日。復活節也是節日。
+📋❓|"I wonder what is on the menu," Dad says.|「我想知道菜單上有什麼。」爸爸說。
+🌭💵|A hot dog and a drink cost sixty dollars.|一個熱狗和一杯飲料要六十元。
+🛒|At the market, Mom buys fruit.|媽媽在市場買水果。
+⚖️🍈|She buys one kilogram of papaya. A kilogram is one thousand grams.|她買一公斤木瓜。一公斤是一千公克。
+🙈🏃|After lunch, we play hide and seek.|午餐後，我們玩捉迷藏。
+🔍|My role is to find everyone.|我的角色是找到每個人。
+📸👋|We upload the photos and say goodbye.|我們上傳照片，然後說再見。
+?How much are the hot dog and the drink?|熱狗和飲料要多少錢？|Sixty dollars.|Six dollars.|One thousand dollars.|3
+?What fruit does Mom buy?|媽媽買什麼水果？|Papaya.|Bananas.|Apples.|5
+?What do we play?|我們玩什麼？|Hide and seek.|Basketball.|Cards.|6
+@41|A Pig at School|學校裡的豬
+🏫👦|My brother goes to a senior high school.|我哥哥念高中。
+🛝|There is a large playground beside the school.|學校旁邊有一個很大的操場。
+🐷❗|Today, a pig with one black ear is on the ground!|今天，地上有一隻有黑耳朵的豬！
+👉🚫|He points a finger at the sign. It says, "No animals."|他用手指著告示牌，上面寫「不可以帶動物」。
+0️⃣🐷|"We have zero pigs at this school," the teacher says.|「我們學校一隻豬也沒有。」老師說。
+😟❓|"Will they kill it?" I ask. "No, it is safe."|「他們會殺了牠嗎？」我問。「不會，牠很安全。」
+📺🍽️|We see the news on television in the dining room.|我們在飯廳的電視上看到這則新聞。
+🎭😆|"It is better than a movie at the theater!" I say.|「這比電影院的電影還好看！」我說。
+?What is on the ground?|地上有什麼？|A pig.|A dog.|A ball.|3
+?What does the sign say?|告示牌寫什麼？|No animals.|No food.|Be quiet.|4
+?Where do we see the news?|我們在哪裡看到新聞？|In the dining room.|At the theater.|At school.|7
+@42|Used Things|二手東西
+👧1️⃣6️⃣|My cousin is sixteen, and I am thirteen.|我表姊十六歲，我十三歲。
+♻️👗|She likes used things. It is her style.|她喜歡二手的東西，這是她的風格。
+🚗|Uncle can drive us to the store.|叔叔可以開車載我們去店裡。
+🐢🚗|"Please don't drive too fast," I say.|「請不要開太快。」我說。
+☎️🖌️|She finds an old telephone and a brush.|她找到一台舊電話和一把刷子。
+👃😆|I find an eraser. It looks like a nose!|我找到一個橡皮擦，看起來像鼻子！
+💵|"I will pay eighty dollars," she says.|「我付八十元。」她說。
+🐷💰|To save money is a good habit.|存錢是好習慣。
+👋|"Come back soon! You can come anytime," the man says.|「早點再來！隨時都可以來。」老闆說。
+?How old is my cousin?|我表姊幾歲？|Sixteen.|Thirteen.|Eighty.|1
+?What does the eraser look like?|橡皮擦看起來像什麼？|A nose.|A car.|A telephone.|6
+?How much does she pay?|她付多少錢？|Eighty dollars.|Sixteen dollars.|Eight dollars.|7
+@43|Is It a Snake?|是蛇嗎？
+👥🕛|At noon, seventy people visit Uncle Joe's farm.|中午，七十個人參觀 Joe 叔叔的農場。
+🐷🦆🐄|He has seventeen pigs, eighteen ducks, and nineteen cows.|他有十七隻豬、十八隻鴨子和十九頭牛。
+🐐😎|He also has a handsome goat.|他還有一隻很帥的山羊。
+🐍❗|"Is that a real snake? Don't touch it!" I say.|「那是真的蛇嗎？不要碰它！」我說。
+📏😆|It is only a ruler with a snake design.|那只是一把有蛇圖案的尺。
+💵|It costs ninety dollars.|它要九十元。
+🚻✨|The restroom is clean, and the toilet is new.|洗手間很乾淨，馬桶是新的。
+?How many ducks does he have?|他有幾隻鴨子？|Eighteen.|Seventeen.|Nineteen.|2
+?What is the snake?|那條蛇其實是什麼？|A ruler.|A real snake.|A toy car.|5
+?How is the restroom?|洗手間怎麼樣？|Clean.|Dirty.|Dark.|7
+@44|Animal Signs|十二生肖
+🐭🐂|Everybody has an animal sign. I am a rat, and my brother is an ox.|每個人都有生肖。我屬鼠，我弟弟屬牛。
+❓🐾|"What type of animal are you?" I ask Lily.|「你屬什麼動物？」我問 Lily。
+🐲|"I am a dragon," she says.|「我屬龍。」她說。
+🐲😊|Although the dragon is big, it is friendly.|雖然龍很大，但是牠很友善。
+👨👩❌|Neither Dad nor Mom is a dragon.|爸爸和媽媽都不屬龍。
+🖍️📏|We draw one on the sidewalk. Its size is one meter!|我們在人行道上畫一條龍，它的大小有一公尺！
+⚖️🐲🐭|The dragon and the rat sit on a seesaw.|龍和老鼠坐在蹺蹺板上。
+💻❓|"What is the meaning?" one user asks online.|「這是什麼意思？」一位網友在網路上問。
+?What animal is Lily?|Lily 屬什麼？|A dragon.|A rat.|An ox.|3
+?How is the dragon?|這條龍怎麼樣？|Big and friendly.|Small and sad.|Old and lazy.|4
+?Where do we draw the dragon?|我們把龍畫在哪裡？|On the sidewalk.|On the wall.|In a book.|6
+@45|Review the Lesson|複習功課
+👋🙋|"Hey, Mr. Lee! Can you help me?" I ask him.|「嘿，李老師！你可以幫我嗎？」我問他。
+📖|"Sure. Let's review the lesson."|「當然，我們來複習這一課。」
+💿🎧|We listen to the CD while we read.|我們一邊讀，一邊聽 CD。
+✏️|"Fill in the right word," he tells us.|「填入對的字。」他告訴我們。
+🏦❓|"I don't know whether 'bank' is right," I say.|「我不知道 bank 對不對。」我說。
+✅🌟|"It is correct! You are the best!"|「答對了！你最棒！」
+5️⃣🔤|There are five words, and I know all of them.|有五個單字，我全部都會。
+?Who helps me?|誰幫我？|Mr. Lee.|My dad.|My sister.|1
+?What do we listen to?|我們聽什麼？|A CD.|A bird.|The news.|3
+?How many words are there?|有幾個單字？|Five.|Ten.|Two.|7
+@46|My Favorite Activity|我最愛的活動
+❤️🔤|My favorite activity is a vocabulary game.|我最喜歡的活動是單字遊戲。
+⭕🔁|I circle a new word and repeat it three times.|我圈出一個新單字，念三遍。
+💪|"Try again. You will do well," Dad says.|「再試一次，你會做得很好。」爸爸說。
+📦|I put the cards into a box.|我把卡片放進盒子裡。
+😊✅|When I finish, I feel happy.|我做完的時候，覺得很開心。
+👨‍💼💰|With this skill, I can get a good job and make money.|有了這個技能，我可以找到好工作、賺錢。
+🛏️😴|Then I go to bed.|然後我去睡覺。
+?What is my favorite activity?|我最喜歡什麼活動？|A vocabulary game.|A ball game.|A dance.|1
+?How many times do I repeat the word?|我念單字幾遍？|Three times.|Once.|Ten times.|2
+?How do I feel when I finish?|我做完覺得怎麼樣？|Happy.|Sad.|Angry.|5
+@47|A Gift for Grandma|給奶奶的禮物
+☀️👴|In summer, I stay with Grandpa.|夏天，我住在爺爺家。
+💬🎁|We discuss a gift for Grandma.|我們討論要給奶奶的禮物。
+📞🤫|"Let's call her! No, I mean, don't speak about it!" he says.|「我們打電話給她！不，我是說，不要說出去！」他說。
+🛍️⬅️|We go to a shop on the left side of the main street.|我們去大街左邊的一家店。
+🧣❄️|We buy something warm for winter.|我們買了冬天用的保暖東西。
+🏠🎂|We go back home and cut a cake.|我們回家切蛋糕。
+🎤👵|We sing for Grandma.|我們唱歌給奶奶聽。
+?Who do I stay with in summer?|夏天我和誰住？|Grandpa.|My teacher.|My cousin.|1
+?What do we buy?|我們買什麼？|Something warm.|A cold drink.|A phone.|5
+?What do we do for Grandma?|我們為奶奶做什麼？|We sing.|We dance.|We swim.|7
+@48|The Dance Show|舞蹈表演
+💃📅|There is a dance show tomorrow.|明天有一場舞蹈表演。
+👫📝|Lily and her partner have a plan.|Lily 和她的搭檔有一個計畫。
+🧍🧍‍♀️|They stand in a line.|他們站成一排。
+↩️✋|"Turn left and give me your hand," she says.|「向左轉，把你的手給我。」她說。
+🎵🔊|The music is too loud.|音樂太大聲了。
+💇‍♀️😢|"My hair! It will hurt!" She begins to cry.|「我的頭髮！會痛！」她開始哭。
+🤝|"Tell me. Could I help you?" her partner asks.|「告訴我，我可以幫你嗎？」她的搭檔問。
+🗺️📌|Then they post a map for their friends.|然後他們貼出一張地圖給朋友看。
+?When is the show?|表演是什麼時候？|Tomorrow.|Today.|Next month.|1
+?How is the music?|音樂怎麼樣？|Too loud.|Too slow.|Very short.|5
+?What do they post?|他們貼出什麼？|A map.|A photo.|A menu.|8
+@49|A Fall Trip|秋天的旅行
+🍂🧳|Our topic today is a fall trip.|我們今天的主題是秋天的旅行。
+🌳🏠|Most of us want to build a tree house.|我們大部分的人想蓋樹屋。
+📚|First, we go to a bookstore.|首先，我們去一家書店。
+🌸📖|"This flower book will interest you," a woman with glasses says.|「這本花的書會讓你感興趣。」一位戴眼鏡的女士說。
+🍽️|Then we eat at a restaurant.|然後我們在餐廳吃飯。
+🍰👕|I get cream on my clothes. Too bad!|我把奶油弄到衣服上，真糟糕！
+💵👋|We leave a tip and go home.|我們留下小費，然後回家。
+?When is the trip?|旅行在什麼季節？|In fall.|In summer.|In spring.|1
+?Where do we go first?|我們先去哪裡？|A bookstore.|A park.|A zoo.|3
+?What is on my clothes?|我的衣服上有什麼？|Cream.|Water.|A flower.|6
+@50|On the Train|在火車上
+🎄🚂|On Christmas Eve, we take a train.|聖誕夜，我們搭火車。
+🏪🌟|We walk past a famous store near the station.|我們走過車站附近一家有名的店。
+🍦😋|We can't leave without ice cream!|沒吃冰淇淋，我們不能走！
+🎒😫|My bag is heavy, so I can't jog.|我的包包很重，所以我不能慢跑。
+📰|I read an article on the train.|我在火車上讀一篇文章。
+🥗📊|The title is "Eat Better," and there is a chart.|標題是「吃得更好」，還有一張圖表。
+🛑🚉|This is the final stop.|這是最後一站。
+?How do we travel?|我們怎麼去？|By train.|By car.|By bike.|1
+?Why can't I jog?|我為什麼不能慢跑？|My bag is heavy.|My foot hurts.|It is raining.|4
+?What is the article about?|文章在說什麼？|Food.|Trains.|Christmas.|6
+@51|A Story about Japan|日本的故事
+🇯🇵✈️|This story is about travel in Japan.|這個故事在說日本旅行。
+🎸🌲|At the beginning, a man plays the guitar in a forest.|一開始，一個男人在森林裡彈吉他。
+🌧️☂️❌|It rains, and he has no umbrella.|下雨了，他沒有雨傘。
+🤒|Then he is sick.|然後他生病了。
+👮🤝|The police come and help him.|警察來幫他。
+📖⬆️|This part is at the top of page ten.|這個部分在第十頁的最上面。
+✏️|"Underline the main event," our teacher says.|「把主要事件畫底線。」老師說。
+💭⬜|"Then write your opinion in the blank."|「然後在空格寫下你的意見。」
+?Where is the man?|那個男人在哪裡？|In a forest.|In a school.|On a boat.|2
+?Who helps him?|誰幫他？|The police.|A doctor.|A teacher.|5
+?What page is it on?|在第幾頁？|Page ten.|Page two.|Page one.|6
+@52|My Own Bat|我自己的球棒
+🎉🏖️|It is our vacation!|我們放假了！
+👨❓|"Do you want anything?" Dad asks.|「你想要什麼東西嗎？」爸爸問。
+⚾🏏|"I want my own baseball bat," I say.|「我想要自己的棒球棒。」我說。
+📝|We order one in advance.|我們提前訂了一支。
+🔴👍|"The red mark means it is a good bat," the man says.|「紅色記號表示這是好球棒。」那個人說。
+🧾🏢|Dad pays the bill at the office.|爸爸在辦公室付帳單。
+🤔🧸|"I thought you wanted another toy," Mom says.|「我以為你想要另一個玩具。」媽媽說。
+📣🎉|Baseball games excite me. I shout, "Wonderful!"|棒球比賽讓我很興奮。我大喊：「太棒了！」
+?What do I want?|我想要什麼？|A baseball bat.|A toy car.|A bike.|3
+?What color is the mark?|記號是什麼顏色？|Red.|Blue.|Green.|5
+?Who pays the bill?|誰付帳單？|Dad.|Mom.|I do.|6
+@53|A Tennis Fan|網球迷
+🎾😍|Ken is a big tennis fan.|Ken 是個大網球迷。
+🌍❄️|He goes to a cold country to see a match. There is snow!|他去一個很冷的國家看比賽，那裡有雪！
+🧥❤️|"Don't forget your coat. Your health is important," Mom says.|「別忘了外套，你的健康很重要。」媽媽說。
+🛍️🤔|At the store, he can't decide.|在店裡，他無法決定。
+🔴🧥|"Maybe I will pick the red one," he tells the clerk.|「也許我會選紅色的。」他告訴店員。
+⏰|"Be quick!" his friend says.|「快一點！」他朋友說。
+👨‍🍳👷|During the match, he sits with a waiter and a worker.|比賽的時候，他和一位服務生、一位工人坐在一起。
+🦸🎾|The player is like a character in a movie!|那位球員就像電影裡的角色！
+?What does Ken like?|Ken 喜歡什麼？|Tennis.|Baseball.|Cooking.|1
+?How is the weather in that country?|那個國家天氣怎麼樣？|Cold.|Hot.|Warm.|2
+?What color does he pick?|他選什麼顏色？|Red.|Black.|Blue.|5
+@54|A Rainy Day Dream|雨天的夢
+🌧️💭|On a rainy day, I have a dream.|一個下雨天，我做了一個夢。
+🕊️🏞️|I can fly along the river.|我可以沿著河飛。
+⛪⛵|I see a boat and an old church.|我看到一艘船和一座老教堂。
+📜⛪|The church has a long history.|這座教堂有很長的歷史。
+🦢🙂|A bird with a long neck sits on my head.|一隻脖子很長的鳥坐在我頭上。
+🗣️❓|It speaks a different language.|牠說不一樣的語言。
+🥁🎵|It plays the drum in a music club.|牠在音樂社團打鼓。
+☕👀|Then I smell coffee and get up.|然後我聞到咖啡香，起床了。
+🥗🚶|We eat salad at a shop one block away.|我們在一條街外的店吃沙拉。
+?How is the weather?|天氣怎麼樣？|Rainy.|Sunny.|Windy.|1
+?What sits on my head?|什麼坐在我頭上？|A bird.|A cat.|A hat.|5
+?What does the bird play?|那隻鳥玩什麼樂器？|The drum.|The piano.|The guitar.|7
+@55|Two Dogs|兩隻狗
+🛕|There is a temple at the corner.|轉角有一座廟。
+🐕🐕🍞|Two dogs fight for some bread there.|兩隻狗在那裡搶麵包。
+💦😆|They are wet and funny.|牠們濕濕的，很好笑。
+⚠️|"Be careful and keep yourself safe," Mom says.|「小心，保護好自己的安全。」媽媽說。
+❓|"What else can we do?" I ask.|「我們還能做什麼？」我問。
+👂👨|I hear an old man. "Let me be frank," he says.|我聽到一位老先生。「讓我老實說。」他說。
+🔊🚫|"Loud voices can cause a fight."|「大聲說話會引起打架。」
+🍞👍|We send the dogs more bread. It is an important action.|我們再送麵包給狗，這是重要的行動。
+?Where is the temple?|廟在哪裡？|At the corner.|On the hill.|By the sea.|1
+?What do the dogs want?|狗想要什麼？|Bread.|Water.|A ball.|2
+?How do the dogs look?|狗看起來怎麼樣？|Wet and funny.|Clean and old.|Small and sad.|3
+@56|The Singing Cook|會唱歌的廚師
+🎤🌏|A singer wants to travel in Asia.|一位歌手想在亞洲旅行。
+🚚🌸|In spring, he drives a food truck.|春天，他開一台餐車。
+🥩🧀|He makes beef and cheese sandwiches.|他做牛肉起司三明治。
+🍪💵|Each cookie is cheap, too.|每一片餅乾也很便宜。
+👃😋|The air smells good.|空氣聞起來很香。
+😊🎯|His purpose is to make people happy.|他的目的是讓大家開心。
+❤️|"Nothing is better than this experience," he says.|「沒有什麼比這個經驗更好。」他說。
+💌⭐|His fans send a message: "You will become a star!"|他的粉絲傳來訊息：「你會成為明星！」
+?What does he drive?|他開什麼？|A food truck.|A bus.|A taxi.|2
+?When does he drive it?|他什麼時候開？|In spring.|In winter.|In fall.|2
+?How are the cookies?|餅乾怎麼樣？|Cheap.|Expensive.|Cold.|4
+@57|By the Pool|游泳池邊
+🧺🏊|We have a picnic by a popular pool.|我們在一個很受歡迎的游泳池邊野餐。
+🚿📋|"Take a shower first" is a rule for every visitor.|「先沖澡」是每位訪客要遵守的規則。
+🎸🎵|A band is already playing.|樂團已經在演奏了。
+👒😅|My hat does not fit, but it can cover my face.|我的帽子不合，但可以遮住我的臉。
+💪🏊|Tim is strong. He can swim for almost an hour.|Tim 很強壯，他可以游將近一個小時。
+🐟❗|"There is a big fish in the pool!" he says.|「游泳池裡有一條大魚！」他說。
+🤡|It is false. It is only a joke.|那是假的，只是一個玩笑。
+😂❤️|We laugh with joy.|我們開心地笑。
+?What should visitors do first?|訪客要先做什麼？|Take a shower.|Eat lunch.|Sing a song.|2
+?How long can Tim swim?|Tim 可以游多久？|Almost an hour.|Ten minutes.|All day.|5
+?Is there a fish in the pool?|游泳池裡有魚嗎？|No, it is a joke.|Yes, a big one.|Yes, two fish.|7
+@58|A Special Meal|特別的一餐
+👨‍🍳❤️|Dad makes a special meal for Mom.|爸爸為媽媽做特別的一餐。
+🍳|He puts food in the wok and closes the lid.|他把食物放進炒鍋，蓋上蓋子。
+🧹🛋️|I organize the living room.|我整理客廳。
+🌹|I put a rose on the wood table.|我把一朵玫瑰放在木頭桌子上。
+⭐🕰️|There is a star on the wall, below the clock.|牆上有一顆星星，在時鐘下面。
+📸|There are family photos everywhere.|到處都是家人的照片。
+🤵👞|Dad wears a suit and a new pair of shoes.|爸爸穿西裝和一雙新鞋。
+🛋️🎷|They sit on the sofa and listen to jazz.|他們坐在沙發上聽爵士樂。
+💋|Mom gives him a kiss.|媽媽親他一下。
+?Who makes the meal?|誰做飯？|Dad.|Mom.|I do.|1
+?What do I put on the table?|我在桌上放什麼？|A rose.|A clock.|A shoe.|4
+?What music do they listen to?|他們聽什麼音樂？|Jazz.|Rock.|The piano.|8
+@59|Mother's Day by the Sea|海邊的母親節
+🌊🏨|It is Mother's Day, and we stay at a hotel by the sea.|今天是母親節，我們住在海邊的飯店。
+🍕🍲|"Would you like pizza or soup?" Dad asks.|「你想要披薩還是湯？」爸爸問。
+🌶️😣|The soup has too much pepper, and my throat hurts.|湯裡的胡椒太多，我的喉嚨很痛。
+💧😂|"Someone needs water!" Mom says.|「有人需要水！」媽媽說。
+💡💧|Water is a good solution.|水是好的解決方法。
+🏬|Then we go to a department store.|然後我們去百貨公司。
+🍓🫙|In the food department, we buy some jam.|我們在食品部買了一些果醬。
+🧴|We also buy cream for Mom's skin.|我們也買了媽媽擦皮膚的乳霜。
+🦵😫|My leg is tired, but I am happy.|我的腿很累，但是我很開心。
+?Where is the hotel?|飯店在哪裡？|By the sea.|On a hill.|Near the school.|1
+?What is wrong with the soup?|湯有什麼問題？|Too much pepper.|Too cold.|Too sweet.|3
+?What do we buy in the food department?|我們在食品部買什麼？|Jam.|Pizza.|Shoes.|7
+@60|At the Bakery|在麵包店
+❄️☀️|It was snowy last week, but it is sunny today.|上星期下雪，但是今天是晴天。
+🚕🥖|We take a taxi to a bakery.|我們搭計程車去麵包店。
+🔔🚪|I hear the bell on the door.|我聽到門上的鈴聲。
+🍯🍞|They sell honey bread here.|這裡賣蜂蜜麵包。
+😱🍞|"Don't drop it!" Mom says, but I do.|「不要弄掉了！」媽媽說，但我還是弄掉了。
+🐜🍞|An ant tries to reach the bread.|一隻螞蟻想要拿到麵包。
+🐜🌍|Ants are common on the earth.|螞蟻在地球上很常見。
+👮🍞|"It is my treat," a police officer says, and he buys me a new one.|「我請客。」一位警察說，他買了一個新的給我。
+❤️|What a kind act!|多麼親切的行為！
+?How do we go to the bakery?|我們怎麼去麵包店？|By taxi.|By bus.|We walk.|2
+?What bread do they sell?|他們賣什麼麵包？|Honey bread.|Fruit bread.|Beef bread.|4
+?Who buys me new bread?|誰買新麵包給我？|A police officer.|Mom.|The ant.|8
+@61|The Big Moon|大月亮
+🌕❓|"Have you ever seen such a big moon?" I ask.|「你看過這麼大的月亮嗎？」我問。
+🪟👧|I am not alone. My sister is at the window, too.|我不是一個人，我妹妹也在窗邊。
+🌕➡️|The moon is in the east.|月亮在東邊。
+🍔🕳️|It looks like a hamburger with a hole!|它看起來像一個有洞的漢堡！
+📖ℹ️|We read some helpful information about it.|我們讀了一些有幫助的月亮資料。
+🚶💪|Then we walk one mile in total. It is healthy.|然後我們一共走了一英里，這樣很健康。
+🖼️💪|I hang a picture of the moon, and my arm is tired.|我掛上一張月亮的圖，手臂好酸。
+🌧️|"It is likely to rain tomorrow," she says.|「明天可能會下雨。」她說。
+?Where is the moon?|月亮在哪一邊？|In the east.|In the west.|In the south.|3
+?What does the moon look like?|月亮看起來像什麼？|A hamburger.|A ball.|A fish.|4
+?How far do we walk?|我們走多遠？|One mile.|Ten miles.|Five miles.|6
+@62|Where Is the Post Office?|郵局在哪裡？
+🙋🏤|"Excuse me, sir. Where is the post office?" I ask.|「先生，不好意思，郵局在哪裡？」我問。
+🛒👍|"It is next to the supermarket. It is very convenient."|「在超市旁邊，非常方便。」
+🏍️🔧|He has to fix his motorcycle.|他必須修他的機車。
+🤕|"I have a headache, but it is not serious," he says.|「我頭痛，但是不嚴重。」他說。
+☀️🧥|"It is the effect of the hot sun." He takes off his coat.|「是大太陽的影響。」他脫下外套。
+✈️|We see a plane in the sky.|我們看到天上有一架飛機。
+🥛🐄|At the supermarket, I buy milk with a cow on the box.|在超市，我買了盒子上有乳牛的牛奶。
+🥧🥬|I will bake a vegetable pie tonight.|今晚我會烤一個蔬菜派。
+?Where is the post office?|郵局在哪裡？|Next to the supermarket.|Behind the school.|In the park.|2
+?What does the man have to fix?|那位先生要修什麼？|His motorcycle.|His coat.|His phone.|3
+?What will I bake?|我會烤什麼？|A vegetable pie.|A fruit cake.|Some bread.|8
+@63|On the River|在河上
+⛵❤️|My uncle's hobby is to sail. He loves nature.|我叔叔的興趣是開帆船，他熱愛大自然。
+🐦☁️|The sky is full of birds.|天空滿滿都是鳥。
+🌉|We pass under a bridge.|我們從一座橋下經過。
+🚣|"This is your chance to row," he says.|「這是你划船的機會。」他說。
+😨👍|I am afraid, but I am careful.|我很害怕，但是我很小心。
+💪|It is good for my body.|這對我的身體很好。
+🥤🌊|We see a cola can in the water.|我們看到水裡有一個可樂罐。
+🗑️😟|"A thousand people leave garbage here," he says.|「有一千個人在這裡留下垃圾。」他說。
+?What is my uncle's hobby?|叔叔的興趣是什麼？|To sail.|To cook.|To paint.|1
+?What is in the sky?|天上有什麼？|Birds.|A plane.|Stars.|2
+?What is in the water?|水裡有什麼？|A cola can.|A shoe.|A hat.|7
+@64|The Missing Hat|不見的帽子
+🚄🌅|We arrive in Tainan in the morning.|我們早上到達台南。
+⛪🙏|We visit an old church. People thank God there.|我們參觀一座老教堂，人們在那裡感謝上帝。
+🌳|We sit on the grass in the middle of a park.|我們坐在公園中間的草地上。
+📝❓|Mom reads her list. "One item is missing!"|媽媽看她的清單。「少了一樣東西！」
+👒💵|It is a pink hat. The price was low.|是一頂粉紅色的帽子，價錢很便宜。
+🎉😄|"Surprise! Here it is," Dad says with a smile.|「驚喜！在這裡。」爸爸笑著說。
+🏛️📝|I write a report: "How can we protect old buildings?"|我寫一份報告：「我們要怎麼保護老房子？」
+?Where do we go?|我們去哪裡？|Tainan.|Taipei.|Japan.|1
+?What is missing?|什麼不見了？|A pink hat.|A red bag.|A phone.|5
+?Who has the hat?|帽子在誰那裡？|Dad.|Mom.|A teacher.|6
+@65|The Tea Boss|賣茶的老闆
+🍵👨‍💼|Mr. Hu is the boss of a small tea business.|胡先生是一家小茶行的老闆。
+🌱⛰️|They grow tea on a hill.|他們在山丘上種茶。
+♨️|"First, boil the water," he says.|「首先，把水煮開。」他說。
+🏮|Tea is a major part of our culture.|茶是我們文化裡重要的部分。
+⚖️👷|In his shop, all workers are equal.|在他店裡，所有員工都平等。
+📖🎹|He likes to read a comic book or play the piano.|他喜歡看漫畫書或彈鋼琴。
+🪁🎨|His children paint a kite. "Can you hold it?" "I don't mind."|他的孩子們在畫風箏。「你可以拿著嗎？」「我不介意。」
+📬❤️|He gets mail: "Your tea is great. Please continue!"|他收到信：「你的茶很棒，請繼續！」
+?What does Mr. Hu sell?|胡先生賣什麼？|Tea.|Kites.|Books.|1
+?What should you do first?|首先要做什麼？|Boil the water.|Paint a kite.|Read a book.|3
+?What do his children paint?|他的孩子們畫什麼？|A kite.|A wall.|A cup.|7
+@66|Mei from Singapore|新加坡來的 Mei
+👧🇸🇬|Mei is a shy girl from Singapore.|Mei 是一個從新加坡來的害羞女孩。
+🔤👍|She can spell many simple English words.|她會拼很多簡單的英文單字。
+📮|She likes to sort her cards. Each card has a stamp on it.|她喜歡整理卡片，每張卡片上都有郵票。
+🦵😟|Her left leg is weak.|她的左腿沒有力氣。
+🪜⚠️|"Don't slip on the stair!" I say, and I support her.|「不要在樓梯上滑倒！」我說，然後扶著她。
+🎻🎭|She plays the violin in a school production.|她在學校的表演中拉小提琴。
+🎵🍬|Her music is sweet. She loves rock music, too.|她的音樂很甜美，她也愛搖滾樂。
+✋👏|"Raise your hand if you like it!" our teacher says.|「喜歡的請舉手！」我們老師說。
+?Where is Mei from?|Mei 從哪裡來？|Singapore.|Japan.|The USA.|1
+?What does she play?|她演奏什麼？|The violin.|The piano.|The drum.|6
+?Which leg is weak?|哪一隻腿沒有力氣？|The left one.|The right one.|Both legs.|4
+@67|A Trip to the Ocean|海洋之旅
+👦🎓|My brother is in college.|我哥哥在念大學。
+🎯🌊|His goal is to see the ocean.|他的目標是看海。
+🏝️🗺️|He goes on a tour of an island.|他參加一座島的旅行團。
+👮🌊|"The water level is high today," an official says.|「今天水位很高。」一位官員說。
+🐟🍽️|It is a custom to eat fish there.|在那裡吃魚是一種習俗。
+🎣✨|He tries to catch a fish with a blue tail. It looks like magic!|他想抓一條藍尾巴的魚，看起來像魔法！
+🤒💊|Then he has a fever and a sore throat. He takes some medicine.|然後他發燒、喉嚨痛，他吃了一些藥。
+📖❓|"Is this magazine yours?" a nurse asks.|「這本雜誌是你的嗎？」護理師問。
+?What is his goal?|他的目標是什麼？|To see the ocean.|To buy a boat.|To be a nurse.|2
+?What color is the tail?|尾巴是什麼顏色？|Blue.|Red.|Yellow.|6
+?Why does he take medicine?|他為什麼吃藥？|He has a fever.|He is hungry.|He is thirsty.|7
+@68|The Reporter|記者
+☁️👩‍🏫|It is a cloudy Teacher's Day.|這是一個多雲的教師節。
+🎤🏘️|A reporter drives to a small village by herself.|一位記者自己開車到一個小村莊。
+🎭🔍|She looks for a local actor.|她在找一位當地的演員。
+⬆️🪨|"Go straight. His house is behind a big stone," a man says.|「直走，他家在一塊大石頭後面。」一個男人說。
+🕘|It is a quarter to ten.|現在是九點四十五分。
+🚗❌|There is a minor problem. There is no space for her car.|有一個小問題，沒有地方停她的車。
+💡👍|They solve it together.|他們一起解決了。
+📷🍂|She uses her camera. Fall is the best season for photos!|她用她的相機。秋天是最適合拍照的季節！
+?What day is it?|今天是什麼日子？|Teacher's Day.|Mother's Day.|Christmas.|1
+?Who does the reporter look for?|記者在找誰？|An actor.|A doctor.|A singer.|3
+?Where is his house?|他家在哪裡？|Behind a big stone.|Near the sea.|On a hill.|4
+@69|New Year's Day|元旦
+🎊💨|It is a windy New Year's Day.|這是一個颳風的元旦。
+📞🇨🇦|My aunt calls from Canada.|我阿姨從加拿大打電話來。
+🌊✈️|It is far away, across the sea.|那裡很遠，在海的另一邊。
+🍲🐔|Mom cooks chicken and cabbage in a big pot.|媽媽用大鍋子煮雞肉和高麗菜。
+🐸📄|My brother makes a paper frog.|我弟弟做了一隻紙青蛙。
+🦷👨‍⚕️|"In the future, I want to be a dentist," he says.|「未來，我想當牙醫。」他說。
+😊👏|We are proud of him.|我們以他為榮。
+😳📔|"Don't embarrass me!" he says. I write it in my diary.|「不要讓我不好意思！」他說。我把這件事寫在日記裡。
+?Where is my aunt?|我阿姨在哪裡？|In Canada.|In Japan.|In Taiwan.|2
+?What does my brother make?|我弟弟做了什麼？|A paper frog.|A pot.|A cake.|5
+?What does he want to be?|他想當什麼？|A dentist.|A cook.|A teacher.|6
+@70|Our Secret|我們的祕密
+🍁🛵|In autumn, Grandpa and I ride a scooter to the north.|秋天，爺爺和我騎機車到北部。
+🪖✍️|He was a soldier, and now he is a writer.|他以前是軍人，現在是作家。
+🚡🗼|We take a cable car to an old tower.|我們搭纜車到一座老塔。
+🍖👨‍🍳|A vendor sells barbecue there.|有個攤販在那裡賣烤肉。
+😣|I eat too much, and my stomach hurts.|我吃太多了，肚子好痛。
+🤒|"I feel ill," I say.|「我覺得不舒服。」我說。
+💡|"Here is some useful advice: don't eat too fast."|「給你一個有用的建議：不要吃太快。」
+🤫|"Remember, this is our secret!"|「記得，這是我們的祕密！」
+?What does Grandpa do now?|爺爺現在做什麼？|He is a writer.|He is a soldier.|He is a vendor.|2
+?What does the vendor sell?|攤販賣什麼？|Barbecue.|Books.|Hats.|4
+?Why does my stomach hurt?|我為什麼肚子痛？|I eat too much.|I am hungry.|I drink cold water.|5
+@71|The Magician|魔術師
+🎩🏘️|A magician comes to my hometown.|一位魔術師來到我的家鄉。
+🌙✨|The sky is clear tonight.|今晚天空很晴朗。
+🎭|The leader of the show wears an iron mask.|表演的領隊戴著鐵面具。
+🔥👍|"Fire is one element of our show. There is no danger," he says.|「火是我們表演的一個元素，沒有危險。」他說。
+🥏🍰|He turns a frisbee into a dessert!|他把飛盤變成甜點！
+👒❓|"Is this hat yours?" "No, it is hers."|「這頂帽子是你的嗎？」「不，是她的。」
+😅|"It was my mistake. I never lie!"|「是我弄錯了，我從不說謊！」
+💍|"Will you marry me?" he asks her.|「你願意嫁給我嗎？」他問她。
+🏆|We can't compare this show with others. It is the best!|這場表演沒有別的可以比，它是最棒的！
+?Who comes to my hometown?|誰來到我的家鄉？|A magician.|A dentist.|A singer.|1
+?What does the frisbee become?|飛盤變成什麼？|A dessert.|A hat.|A bird.|5
+?What does the leader wear?|領隊戴著什麼？|An iron mask.|A red cap.|A blue suit.|3
+@72|The Actress on the Ship|船上的女演員
+🎬🚢|An actress is on a ship.|一位女演員在船上。
+🧭⬇️|It goes south, not west.|船往南開，不是往西。
+🐦🚢|Many birds fly above it.|很多鳥在船的上方飛。
+😱🌊|The ship begins to shake.|船開始搖晃。
+✋|"Don't rush! There is oil on the floor," the owner says.|「不要急！地板上有油。」船主說。
+💡❌|"Please turn off the lights."|「請關掉燈。」
+🙅|Two men refuse to help. They only think of themselves.|兩個男人拒絕幫忙，他們只想到自己。
+🎥😆|Is it possible? It is only a movie trick!|這可能嗎？只是電影的特效！
+🕊️|At last, there is peace.|最後，一切恢復平靜。
+?Where does the ship go?|船往哪裡開？|South.|West.|North.|2
+?What is on the floor?|地板上有什麼？|Oil.|Water.|Paper.|5
+?Is the story real?|這件事是真的嗎？|No, it is a movie.|Yes, it is real.|Yes, it is on the news.|8
+@73|A Family Affair|家裡的大事
+🪖🇺🇸|Tom's dad was in the army in America.|Tom 的爸爸以前在美國當兵。
+🎂👨‍👩‍👦|Today is his birthday. It is a big family affair.|今天是他的生日，這是家裡的大事。
+💵❌|Tom has no cash for a gift.|Tom 沒有現金買禮物。
+✈️🚲|"I can make a toy airplane. May I borrow your bicycle?" he asks me.|「我可以做一架玩具飛機。我可以借你的腳踏車嗎？」他問我。
+👍|"Good choice!" I say.|「很好的選擇！」我說。
+🎲😠|Then they play a game. "Don't cheat!" Dad is not angry.|然後他們玩遊戲。「不要作弊！」爸爸沒有生氣。
+🎀🕯️|At the bottom of a box, there is a candle with a red bow.|箱子的底部有一根綁著紅色蝴蝶結的蠟燭。
+📸|Click! I take a photo of them.|喀嚓！我幫他們拍了一張照片。
+👦➡️👨|"You are almost an adult now," Dad tells Tom.|「你快要是大人了。」爸爸告訴 Tom。
+?Whose birthday is it?|今天是誰的生日？|Tom's dad's.|Tom's.|My mom's.|2
+?What can Tom make?|Tom 會做什麼？|A toy airplane.|A cake.|A bicycle.|4
+?What is in the box?|箱子裡有什麼？|A candle.|Some cash.|A phone.|7
+@74|The Duck by the Factory|工廠旁的鴨子
+🏭🌑|The old factory is dark and empty.|那間舊工廠又暗又空。
+⚠️|"Don't go in. It is dangerous," Dad says.|「不要進去，很危險。」爸爸說。
+🦆|A duck lives near it.|有一隻鴨子住在附近。
+☀️💧|The climate is dry, so the duck needs water.|氣候很乾燥，所以鴨子需要水。
+🦆🍞|We feed it every day, but we never force it to eat.|我們每天餵牠，但是從不強迫牠吃。
+🥤🗑️|I pick up an old comb and a Coke bottle.|我撿起一把舊梳子和一個可樂瓶。
+💪|If we fail, we try again.|如果失敗了，我們就再試一次。
+🌟|Small things make a big difference.|小事情會帶來很大的不同。
+😊|It is a good feeling, and I am glad.|這種感覺很好，我很高興。
+?How is the factory?|工廠怎麼樣？|Dark and empty.|New and bright.|Small and clean.|1
+?What lives near the factory?|什麼住在工廠附近？|A duck.|A dog.|A goat.|3
+?What does the duck need?|鴨子需要什麼？|Water.|A comb.|Coke.|4
+@75|A Huge Egg|超大的蛋
+👴🌾|Mr. Gao lives by himself on a small piece of land.|高先生自己住在一小塊土地上。
+🪿🥚|He has a goose. It can lay a huge egg!|他有一隻鵝，牠會下很大的蛋！
+👧🐨|His granddaughter wears a koala hat.|他的孫女戴著無尾熊帽子。
+📏|"I can measure the egg by myself," she says.|「我可以自己量這顆蛋。」她說。
+🍞😲|"It is as big as a loaf of bread!"|「它跟一條麵包一樣大！」
+👾❓|"Is it a monster egg?"|「這是怪獸的蛋嗎？」
+🏃‍♀️🦵|She runs in the hall and hurts her knee.|她在走廊跑步，膝蓋受傷了。
+🍀🧺|"The egg will bring good luck. I can lend you a basket," he says.|「這顆蛋會帶來好運，我可以借你籃子。」他說。
+?What animal does Mr. Gao have?|高先生有什麼動物？|A goose.|A koala.|A dog.|2
+?How big is the egg?|蛋有多大？|As big as a loaf of bread.|As big as a car.|As big as a hat.|5
+?What does she hurt?|她哪裡受傷？|Her knee.|Her head.|Her hand.|7
+@76|Our Project|我們的計畫
+♻️📰|Our project is to recycle newspaper.|我們的計畫是回收報紙。
+👧👦💪|We do it by ourselves.|我們自己動手做。
+👩🦜|Our neighbor gives us one pound of paper. She has a parrot.|鄰居給我們一磅的紙，她有一隻鸚鵡。
+🧅😢|We help her cut an onion. It is painful!|我們幫她切洋蔥，好痛苦！
+🥽👀|My eyes need protection.|我的眼睛需要保護。
+🦜📜|The parrot can say a poem!|那隻鸚鵡會念一首詩！
+😰👖|I am nervous, and I put my hand in my pocket.|我很緊張，把手放進口袋。
+🌈|"Look! A rainbow! It is ours!"|「你看！彩虹！那是我們的！」
+?What do we recycle?|我們回收什麼？|Newspaper.|Bottles.|Clothes.|1
+?What animal does the neighbor have?|鄰居有什麼動物？|A parrot.|A cat.|A rabbit.|3
+?What can the parrot do?|鸚鵡會做什麼？|Say a poem.|Cut an onion.|Draw a picture.|6
+@77|Jay Makes Supper|Jay 做晚餐
+👦👩‍💼|Jay is a teenager, and his mom is a secretary.|Jay 是青少年，他媽媽是祕書。
+🏢💰|She works for a rich man, and she is always busy.|她替一位有錢人工作，總是很忙。
+🍽️|Today, Jay makes supper.|今天，Jay 做晚餐。
+🧽🚰|His first task is to clean the sink.|他的第一個任務是清洗水槽。
+🧦😲|There is a sock in it! What a sight!|裡面有一隻襪子！真是奇景！
+👟🥶|He has only one sneaker on. The temperature is low, and his toe is cold.|他只穿一隻運動鞋。氣溫很低，他的腳趾好冷。
+🪢🔥|He jumps with a rope to get warm.|他跳繩讓身體變暖。
+🍞🥚|Then he makes toast and eggs.|然後他做了吐司和蛋。
+❤️👩|"To tell you the truth, I respect you, Mom," he says.|「老實說，媽，我很尊敬你。」他說。
+?What does Jay's mom do?|Jay 的媽媽做什麼工作？|She is a secretary.|She is a cook.|She is a nurse.|1
+?What is in the sink?|水槽裡有什麼？|A sock.|A spoon.|A fish.|5
+?What does Jay make?|Jay 做了什麼？|Toast and eggs.|Rice and beef.|A cake.|8
+@78|The Red Balloon|紅氣球
+👶🎈|A baby has a red balloon.|一個寶寶有一顆紅氣球。
+💨🎈|The wind takes it away.|風把它吹走了。
+👀❓|We can't see it anywhere.|我們到處都看不到它。
+🐶🔊|Then a dog begins to bark.|然後有一隻狗開始叫。
+🧱🎈|The balloon is against a wall.|氣球靠在一面牆上。
+👩‍🍳❓|"Does it belong to you?" a waitress asks.|「這是你的嗎？」一位女服務生問。
+💔❤️|"I admit it is ugly now, but it has value for my baby," his mom says.|「我承認它現在很醜，但它對我的寶寶很有價值。」他媽媽說。
+♻️|"Don't waste it. I can fix it."|「不要浪費，我可以修好它。」
+🎈🎈|More balloons appear in the area.|這一區出現了更多氣球。
+👶😊|The baby does not cry anymore.|寶寶不再哭了。
+?What color is the balloon?|氣球是什麼顏色？|Red.|Blue.|Green.|1
+?What takes the balloon away?|什麼把氣球帶走？|The wind.|A dog.|A waitress.|2
+?Where is the balloon?|氣球在哪裡？|Against a wall.|In a tree.|Under a table.|5
+@79|A Brave Teacher|勇敢的老師
+👨‍🏫💪|Mr. Bai had cancer, but he is well now.|白老師得過癌症，但他現在好了。
+🌟|He is a brave teacher.|他是一位勇敢的老師。
+🎉|We celebrate with him today.|我們今天和他一起慶祝。
+🥕🎂|I carry a carrot cake.|我拿著一個紅蘿蔔蛋糕。
+🍭|Ann brings cotton candy. Besides, she draws a heart with chalk.|Ann 帶了棉花糖。而且，她用粉筆畫了一顆愛心。
+🐛🧢|"There is a bug on your cap!" I say.|「你的帽子上有一隻蟲！」我說。
+🤪|Everyone goes crazy!|大家都瘋狂了！
+🔟😌|"Count to ten," Mr. Bai says.|「數到十。」白老師說。
+🩸❤️|Then we have a conversation about giving blood.|然後我們聊捐血的事。
+?How is Mr. Bai now?|白老師現在怎麼樣？|He is well.|He is angry.|He is sick.|1
+?What cake do I carry?|我拿什麼蛋糕？|A carrot cake.|A fruit cake.|An ice cake.|4
+?Where is the bug?|蟲在哪裡？|On his cap.|On the cake.|On the desk.|6
+@80|The Fisherman in the Fog|霧中的漁夫
+🌍💬|We have a discussion in geography class.|我們在地理課討論。
+🤒|Ann has the flu, so she is not here.|Ann 得了流感，所以不在。
+🇫🇷📖|We create a story about France and use a dictionary.|我們編一個法國的故事，還用了字典。
+🎣🌫️|A fisherman is lost in the fog.|一位漁夫在霧裡迷路了。
+😨|"I don't want to die!" he says.|「我不想死！」他說。
+👗🧭|A girl in a white dress is his guide.|一個穿白洋裝的女孩當他的嚮導。
+🏘️|They enter a small town. He did not expect it!|他們進入一個小鎮，他完全沒有想到！
+🐟😊|The fish in his boat are dead, but he is safe.|他船上的魚死了，但是他很平安。
+🤝|It is a story of friendship.|這是一個友情的故事。
+?Why is Ann not here?|Ann 為什麼不在？|She has the flu.|She is late.|She is in France.|2
+?Who is lost in the fog?|誰在霧裡迷路？|A fisherman.|A teacher.|A nurse.|4
+?What is the girl wearing?|女孩穿什麼？|A white dress.|A red coat.|A blue hat.|6
+@81|The Lawyer's Hero|律師的英雄
+💌🇭🇰|A lawyer in Hong Kong gets an invitation.|香港的一位律師收到邀請。
+📺🎤|It is an interview on TV.|是一個電視訪問。
+🍜🍋|He has no time, so he eats instant noodles and drinks lemon tea.|他沒有時間，所以吃泡麵、喝檸檬茶。
+🦸❓|"Who is your hero?" a woman asks.|「誰是你的英雄？」一位女士問。
+🤴📖|"He is a king in a story."|「他是故事裡的一位國王。」
+🏹🐑|"A hunter wants to kill a lamb, and the king saves it."|「一個獵人想殺一隻小羊，國王救了牠。」
+❤️|"He may lack money, but he has a kind heart."|「他也許缺錢，但是他有一顆善良的心。」
+🙏|"To be honest, I hope to be like him."|「老實說，我希望像他一樣。」
+😄|They laugh together.|他們一起笑了。
+?Where is the lawyer?|律師在哪裡？|In Hong Kong.|In Tainan.|In Canada.|1
+?What does he eat?|他吃什麼？|Instant noodles.|Beef.|Pizza.|3
+?Who is his hero?|他的英雄是誰？|A king.|A hunter.|A lawyer.|5
+@82|New Year's Eve|除夕夜
+🎆|It is New Year's Eve.|今天是除夕夜。
+📬🥭|The mail carrier brings a big pack of fruit.|郵差送來一大包水果。
+📝❤️|There is a note: "For a mango lover."|有一張紙條：「給愛吃芒果的人。」
+📓🥩🥛|Mom writes in her notebook: meat and one liter of milk.|媽媽在筆記本上寫：肉和一公升牛奶。
+💻💵|We shop online and spend less money.|我們在網路上買東西，花比較少錢。
+🛑💰|"Five hundred dollars is our limit," Mom says.|「五百元是我們的上限。」媽媽說。
+📺🖼️|On TV, I notice a painting from a national museum.|我在電視上注意到一幅國家博物館的畫。
+🥭😆|It is a picture of a mango!|畫的是一顆芒果！
+?Who brings the fruit?|誰送水果來？|The mail carrier.|Dad.|A teacher.|2
+?How much is our limit?|我們的上限是多少錢？|Five hundred dollars.|Fifty dollars.|One thousand dollars.|6
+?What is in the painting?|畫裡有什麼？|A mango.|A cow.|A mountain.|8
+@83|The Lost Ring|不見的戒指
+🚂🐢|We are on a slow train.|我們在一班慢車上。
+📖🤫|Everyone is silent, and I study for a quiz.|大家都很安靜，我在準備小考。
+🚭|"Do not smoke here," the sign says.|「這裡不可以抽菸。」告示牌寫著。
+🍵👍|They serve tea, and the service is good.|他們提供茶，服務很好。
+👋😟|A passenger touches my shoulder. "I lost my ring somewhere!"|一位乘客碰我的肩膀。「我的戒指不知道掉在哪裡了！」
+💺🔍|"It is probably under your seat," I say.|「可能在你的座位下面。」我說。
+💍✨|I find the pretty ring!|我找到那只漂亮的戒指了！
+😊🙏|She is pleased, and her thanks are sincere.|她很高興，她的感謝很真誠。
+😄|"It is my pleasure," I say.|「這是我的榮幸。」我說。
+?Where are we?|我們在哪裡？|On a train.|On a plane.|At school.|1
+?What does the passenger lose?|乘客弄丟什麼？|A ring.|A hat.|A ticket.|5
+?Where is it probably?|它可能在哪裡？|Under her seat.|In her bag.|On the table.|6
+@84|The Turtle and the Wallet|烏龜和錢包
+🍳❤️|This term, cooking is my favorite subject.|這學期，烹飪是我最喜歡的科目。
+🏫🌄|Our class goes to Taichung. The view is beautiful.|我們班去台中，風景很美。
+🍅🍲|We make tomato soup.|我們做番茄湯。
+🥄😋|"Taste it with this spoon," our teacher says.|「用這支湯匙嚐嚐看。」老師說。
+🦷😣|It is good. I have a toothache, though.|很好喝，不過我牙齒痛。
+😱👛|Ben is in trouble. He can't find his wallet.|Ben 有麻煩了，他找不到錢包。
+🐢🛁|There is a turtle in a tub of water.|有一隻烏龜在一盆水裡。
+👛🐢|The wallet is under the turtle!|錢包在烏龜下面！
+💎🎤|"You found my treasure!" Ben gives a funny speech.|「你找到我的寶藏了！」Ben 發表一段好笑的演講。
+?Where does our class go?|我們班去哪裡？|Taichung.|Taipei.|Tainan.|2
+?What soup do we make?|我們做什麼湯？|Tomato soup.|Fish soup.|Beef soup.|3
+?Where is the wallet?|錢包在哪裡？|Under the turtle.|In the soup.|On the bus.|8
+@85|A Letter from Abroad|國外的來信
+🕗✉️|At eight A.M., I get a letter from abroad.|早上八點，我收到一封國外的來信。
+🏠✍️|My name and address are on it.|上面有我的名字和地址。
+🏫❌|It is from Amy. She was absent from school last month.|是 Amy 寄來的，她上個月沒來上學。
+🤕|She had an accident.|她發生了意外。
+🚶‍♀️🌳|Now she is able to walk in the yard.|現在她能夠在院子裡走路了。
+📖😊|"Actually, I read a whole book!" she writes.|「其實，我讀完了一整本書！」她寫道。
+🎨|"In addition, I learned to draw. Please accept my picture."|「另外，我學會畫畫了。請收下我的圖。」
+⭐💪|She is an active girl with great ability.|她是一個活潑又很有能力的女孩。
+🙏🎯|I wish her well. She can achieve her goal.|我祝福她一切順利，她可以達成目標。
+?What do I get at eight A.M.?|早上八點我收到什麼？|A letter.|A phone.|A cake.|1
+?Why was Amy absent?|Amy 為什麼沒來上學？|She had an accident.|She was lazy.|She was on a tour.|4
+?What did Amy learn?|Amy 學會什麼？|To draw.|To swim.|To cook.|7
 `;
 window.LESSON_PAT = `
 @是什麼、怎麼樣|I 用 am。You、We、They 用 are。He、She、It 用 is。|誰 ＋ am／is／are ＋ 是什麼|She are my sister.|She is my sister.

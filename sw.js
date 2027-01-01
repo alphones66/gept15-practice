@@ -1,4 +1,4 @@
-const CACHE = 'gept15-practice-v17';
+const CACHE = 'gept15-practice-v18';
 const FILES = [
   './',
   'index.html',

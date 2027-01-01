@@ -48,7 +48,13 @@ function storyPage(n) {
   </section>
   <button class="big green" data-l="storyq" style="text-align:center">看完了，做小測驗 ▶</button>
   <button class="big alt" data-act="home" style="text-align:center">回首頁</button>`;
-  document.querySelectorAll('.ls-en .kw').forEach(k => { if (ws0.some(x => lsIsForm(k.textContent, x.w))) k.classList.add('tw'); });
+  document.querySelectorAll('.ls-en .kar').forEach(line => {
+    const ks = [...line.querySelectorAll('.kw')], flat = t => t.toLowerCase().replace(/[^a-z']/g, '').replace(/^'+|'+$/g, '');
+    ws0.forEach(x => {
+      const p = x.w.split(' ').map(flat);   // 兩個字以上的詞（ice cream）和 A.M. 也要標
+      ks.forEach((k, i) => { if (p.length > 1 || x.w.includes('.') ? p.every((q, j) => ks[i + j] && flat(ks[i + j].textContent).replace(/s$/, '') === q.replace(/s$/, '')) : lsIsForm(k.textContent, x.w)) p.forEach((_, j) => ks[i + j].classList.add('tw')); });
+    });
+  });
   scrollTo(0, 0);
 }
 function lsBtn() { const b = $('lsPlay'); if (b) b.textContent = LP.on ? '⏸ 暫停' : LP.i ? '▶ 繼續念' : '🔊 一句一句念'; }
