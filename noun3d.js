@@ -267,3 +267,5 @@ export function scene(g, e, w) {
 SC.n = scene;
 /* 例句的場景（sent3d.js 排好的積木）：登記一個名字，就能用 n:名字 */
 export const def = (k, r) => { DEF.set(k, [k, r.f, r.d, r.h]); return 'n:' + k; };
+/* 直接把積木放進別的 3D 場景（說話小學堂用） */
+export const put = (g, src, A) => make(g, src, A);
