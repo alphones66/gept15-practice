@@ -1,4 +1,4 @@
-const CACHE = 'gept15-practice-v20';
+const CACHE = 'gept15-practice-v21';
 const FILES = [
   './',
   'index.html',
@@ -11,6 +11,7 @@ const FILES = [
   'opp-data.js',
   'noun-data.js',
   'verb-data.js',
+  'verb-sent.js',
   'd3.js',
   'noun3d.js?v=2',
   'opp3d.js?v=2',

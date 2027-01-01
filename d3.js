@@ -5,7 +5,8 @@ const OPP = (() => {
   list.forEach((p, i) => p.w.forEach((w, s) => { if (!by.has(w)) by.set(w, []); by.get(w).push({ p: i, s }); }));
   return { list, by };
 })();
-const CAP3 = new Map(), NOUN3 = new Set(window.NOUN3D.trim().split('\n').flatMap(l => { const a = l.split('|'), w = a[0].split('='); if (a[3]) w.forEach(x => CAP3.set(x, a[3].split('~'))); return w; }));   // CAP3：圖下面的說明 [中文, 英文]
+const CAP3 = new Map(), NOUN3 = new Set(window.NOUN3D.trim().split('\n').flatMap(l => { const a = l.split('|'), w = a[0].split('='); if (a[3]) w.forEach(x => CAP3.set(x, a[3].split('~'))); return w; }));   // CAP3：圖下面的句子 [中文, 英文, 短說明（按鈕用）]
+window.PIC_SENT.trim().split('\n').forEach(l => { const a = l.split('|'), o = CAP3.get(a[0]); CAP3.set(a[0], [a[2], a[1], o ? o[0] : a[2]]); });
 const D3 = { mod: null, h: null, p: 0, s: 0, auto: 0, q: null, k: 0 };
 document.head.insertAdjacentHTML('beforeend', `<style>
 .d3{width:100%;max-width:420px;aspect-ratio:4/3;margin:0 auto 8px;border-radius:16px;overflow:hidden;background:#fdf3df;display:flex;align-items:center;justify-content:center;font-size:64px}
@@ -22,10 +23,10 @@ async function d3Mount(name, side = 0) {   // 打不開 3D 時，留著原本的
   const el = document.querySelector('.d3'), k = ++D3.k; D3.h = null; if (!el) return;
   try { const m = await d3Load(); if (k !== D3.k || !el.isConnected) return; const h = m.mount(el, name); h.side(side, true); D3.h = h; h.side(D3.s); } catch (e) { console.warn('3D 打不開', e); }
 }
-const d3Cap = k => { const c = CAP3.get(k); return c ? `<button class="d3cap" data-d3="cap:${esc(k)}">🔊 ${c[1] ? esc(c[1]) + '<br>' : ''}${esc(c[0])}</button>` : ''; };
+const d3Cap = k => { const c = CAP3.get(k); return c ? `<button class="d3cap" data-d3="cap:${esc(k)}">🔊 ${c[1] ? `<b>${esc(c[1])}</b><br>` : ''}${esc(c[0])}</button>` : ''; };
 function d3Top(w, emo) {
   if (OPP.by.has(w) || !NOUN3.has(w)) return `<div class="emo">${emo}</div>`;
-  const two = w + '~2', lab = k => esc((CAP3.get(k) || [w])[0]);
+  const two = w + '~2', lab = k => esc((c => c[2] || c[0])(CAP3.get(k) || [w]));
   return `<div class="d3" role="img" aria-label="${esc(w)} 的 3D 圖">${emo}</div>${NOUN3.has(two) ? `<div class="oppt">${[w, two].map((k, i) => `<button data-d3="mean:${esc(k)}" class="${i ? '' : 'on'}">${i + 1}. ${lab(k)}</button>`).join('')}</div>` : ''}<div id="d3Cap">${d3Cap(w)}</div>`;
 }
 function oppBody(i) {
