@@ -100,7 +100,7 @@
       } }
     /* 用工具：湯匙喝湯、叉子吃蛋糕、刷牙、寫字、切麵包…… 要看到真的在用（noun3d 的 doing） */
     { const q = (' ' + text0 + ' ' + ctx + ' ').toLowerCase().replace(/[^a-z']/g, ' ').replace(/ +/g, ' '), ans = (' ' + text0.toLowerCase() + ' ').replace(/[^a-z']+/g, ' '), has1 = r => r.test(q), no = / (not|never|neither|lost|extra|made of|need|dropped|silver|wooden) /.test(ans), did = / (use|uses|with|from|cut|write|draw|operate|dry|yummy|hot|taste) /.test(ans);
-      const sb = (ans.match(/^ (?:my )?(dad|mom|grandma|grandpa|father|mother|brother|sister) /) || [])[1], third = !!sb || / does mom | does your mom | does your dad /.test(q), P0 = sb ? WHO[sb] : / does (mom|your mom) /.test(q) ? 'woman' : who;
+      const sb = (ans.match(/^ (?:my )?(dad|mom|grandma|grandpa|father|mother|brother|sister) /) || [])[1], third = !!sb || / does mom | does your mom | does your dad /.test(q), P0 = sb ? WHO[sb] : / does (mom|your mom) /.test(q) ? 'woman' : / she /.test(ans) ? 'girl' : who;
       const eat = (u, prop) => { const d = ['c#c8704a -1.12 .32 -.02 .27 .24 .64', `P${P0} -1.12 0 .98 dine 62`, u, 'c#b07a48 0 .98 .15 .66 .66 .07', 'c#8a5a30 0 .5 .15 .07 .07 .96', 'c#8a5a30 0 .03 .15 .34 .38 .05', ...(prop ? [prop] : [])]; if (asker) d.push('c#c8704a 1.12 .32 -.02 .27 .24 .64', `P${asker} 1.12 0 .98 askSit -62`); return { f: '/kitchen', d: d.join(';'), h: asker ? [[1.12, 2.25, 0], [-1.12, 2.25, 0]] : null }; };
       const act1 = (x, f, more) => { let d = [`P${P0} -.85 0 1.08 none 58`, 'X' + x, ...(more || [])], h = null; if (asker) { const k = talkers(['Fx .5 0 1.7 0', d[0]], who, asker, third ? '' : 'i'); d = d.concat(k); h = k.h; } return { f, d: d.join(';'), h }; };
       const cook = (v, k) => window.sentScene(`${P0 === 'woman' ? 'Mom' : P0 === 'man' ? 'Dad' : 'I'} ${v}.`, { who, head, ctx: asker ? 'How do you cook?' : '', asker, alt });
@@ -120,7 +120,7 @@
         if (/ difficulty with long words | trouble with this word /.test(ans)) return E('word', 'A_B_C');
         if (/ (math problem is (hard|difficult)|it is difficult|it is a little hard|trouble with math) /.test(ans) && / (math|test) /.test(q)) return E('hard', H);
         if (/ this problem is easy /.test(ans)) return E('easy'); if (/ solve this math problem | can figure it out /.test(ans)) return E('do', '24_÷_3_=_8');
-        if (/ ninety on the test /.test(ans)) return E('90'); if (/ did not fail /.test(ans)) return E('75'); if (good && / (test|english|score) /.test(q)) return E('100');
+        if (/ ninety on the test /.test(ans)) return E('90'); if (/ did not fail /.test(ans)) return E('75'); if (/ (didn't|did not) pass the (test|exam) | failed the (test|exam) /.test(ans)) return E('40'); if (good && / (test|english|score) /.test(q)) return E('100');
         if (/ do not omit your name /.test(ans)) return E('name'); if (/ nervous before a test /.test(ans)) return E('nerv');
         if (/ (have an? (\w+ )?(test|exam|quiz)|my test is tomorrow|check my answers|i am aware of it) /.test(ans) && / (test|exam|quiz) /.test(q)) return E(sub); }
       if (!no && / brush (my|your|his|her|our) teeth /.test(ans)) return act1('brush', '/home'); if (!no && / wash (my|your|his|her|our) hands /.test(ans)) return act1('soap', '/home');

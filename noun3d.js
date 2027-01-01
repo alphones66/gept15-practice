@@ -1,5 +1,5 @@
 /* 名詞 3D 圖：把 noun-data.js 的積木文字變成會動的 3D（three.js r160，畫布在 opp3d.js）。場景名稱：n:單字 */
-import { SC, kit } from './opp3d.js?v=7';
+import { SC, kit } from './opp3d.js?v=8';
 const { T, PI, mix, M, B, add, G, ball, box, cyl, cone, tor, tube, txt, C, WHO, pet, bird, turtle, appl, tree, house, cloud, sunO, table, chair, crate, car, gift, rainO, steam, heart, bugO } = kit, { sin, cos, abs, max, min } = Math, D = PI / 180;
 const DEF = new Map(); window.NOUN3D.trim().split('\n').forEach(l => { const a = l.split('|'); a[0].split('=').forEach(w => DEF.set(w, a)); });
 export const nouns = DEF, talk = { who: -1, hoot: -9999 };   // talk.who：正在說話的人（0 問的人、1 答的人、-1 沒有人）
@@ -70,10 +70,10 @@ function doing(p, kind, A, g, col, depth) {
     if (k === 'hard') { T1('37 × 58 − 196 = ?', 1.36, .34, 0, .3); T1('( x − 7 )² ÷ 4 = ?', 1.36, .34, 0, -.02); T1('√ 289 + ⅜ = ?', 1.1, .32, -.1, -.34); }
     else if (k === 'word') { T1('encyclopedia', 1.4, .4, 0, .16); T1('responsibility', 1.4, .38, 0, -.24); }
     else if (ease) { [k === 'easy' ? ['1 + 1 = ', '2'] : ['24 ÷ 3 = ', '8'], k === 'easy' ? ['2 + 3 = ', '5'] : ['6 × 7 = ', '42']].forEach(([a, b], i) => { T1(a, .85, .36, -.22, .25 - i * .48); up0.push([T1(b, .42, .36, .36, .25 - i * .48, '#1f6fd0'), .8 + i * 1.1], [T1('✓', .3, .32, .62, .27 - i * .48, '#e0322a'), 2.8 + i * .4]); }); }
-    else if (num) { T1('TEST', .5, .24, -.42, .38); [.1, -.12, -.34].forEach((y, i) => { ln(-.2, y, .8); T1('✓', .2, .2, .42, y + .05, '#e0322a'); }); up0.push([T1(k, .62, .46, .36, .34, '#e0322a'), .8]); }
+    else if (num) { T1('TEST', .5, .24, -.42, .38); [.1, -.12, -.34].forEach((y, i) => { ln(-.2, y, .8); T1(+k < 60 && i ? '✗' : '✓', .2, .2, .42, y + .05, '#e0322a'); }); up0.push([T1(k, .62, .46, .36, .34, '#e0322a'), .8]); }
     else { T1(k === 'math' ? 'MATH TEST' : k === 'eng' ? 'ENGLISH TEST' : 'TEST', k ? .95 : .5, .2, k ? -.2 : -.42, .42); T1('Name:', .32, .17, -.5, .2); ln(.1, .14, .8); if (k === 'name') { const m = T1('Tom', .34, .2, 0, .24, '#1f6fd0'); up0.push([m, 1.4]); [[0, .36, 1.3, .02], [0, .07, 1.3, .02], [-.65, .215, .02, .3], [.65, .215, .02, .3]].forEach(([x, y, w, h]) => box(w, h, .012, '#e0322a', x, y, .03, s)); } (k === 'math' ? ['1.  12 + 7 =', '2.  30 − 5 =', '3.  4 × 6 ='] : ['1.  a   b   c', '2.  a   b   c', '3.  a   b   c']).forEach((v, i) => T1(v, .72, .17, -.28, -.03 - i * .18)); }
-    const qs = hard ? [0, 1, 2].map(i => txt('?', .3, .36, g, 0, 0, .1, ['#e0322a', '#e08a20', '#7a4ad0'][i])) : [], sw = hard ? [0, 1].map(() => ball(.035, '#8fd4ff', 0, 0, 0, up, .8, 1.4, .8)) : [];
-    A.push(t => { const u = t % 6; up0.forEach(([m, at]) => m.visible = t > 5.9 || u > at); sync(); if (hard) { const a = .05 * sin(t * 7); aim(0, toG(V3(-.27 + a, 1.28, .2))); aim(1, V3(-.3, 1.0, -.1)); qs.forEach((m, i) => { m.position.set(-1.15 + i * .36, 2.38 + .13 * (i === 1) + .05 * sin(t * 2.4 + i * 1.6), .1); m.rotation.z = .16 * sin(t * 2 + i); }); sw.forEach((m, i) => { const v = (t * .5 + i * .5) % 1; m.position.set(.3, 1.24 - v * .35, .2 + i * .12); m.scale.setScalar(1 - v * .5); }); p.head.rotation.z = .12 * sin(t * 1.3); p.mood(-.7, t); } else if (num || k === 'easy') { const w = .1 * sin(t * 8); aim(0, toG(V3(-.8, 1.6 + w, .12))); aim(1, toG(V3(.8, 1.6 + w, .12))); p.mood(1, t); } else { aim(0, V3(-.25, 1.05 + .03 * sin(t * 6), .34)); aim(1, V3(-.3, 1.0, -.1)); p.mood(k === 'nerv' ? -.5 : .6, t); } }); return;
+    const qs = hard ? [0, 1, 2].map(i => txt('?', .3, .36, g, 0, 0, .1, ['#e0322a', '#e08a20', '#7a4ad0'][i])) : [], low = num && +k < 60, sw = hard || low ? [0, 1].map(() => ball(.035, '#8fd4ff', 0, 0, 0, up, .8, 1.4, .8)) : [];
+    A.push(t => { const u = t % 6; up0.forEach(([m, at]) => m.visible = t > 5.9 || u > at); sync(); if (hard) { const a = .05 * sin(t * 7); aim(0, toG(V3(-.27 + a, 1.28, .2))); aim(1, V3(-.3, 1.0, -.1)); qs.forEach((m, i) => { m.position.set(-1.15 + i * .36, 2.38 + .13 * (i === 1) + .05 * sin(t * 2.4 + i * 1.6), .1); m.rotation.z = .16 * sin(t * 2 + i); }); sw.forEach((m, i) => { const v = (t * .5 + i * .5) % 1; m.position.set(.3, 1.24 - v * .35, .2 + i * .12); m.scale.setScalar(1 - v * .5); }); p.head.rotation.z = .12 * sin(t * 1.3); p.mood(-.7, t); } else if (low) { const a = .025 * sin(t * 7); aim(0, toG(V3(-.17, .98 + a, .5))); aim(1, toG(V3(.17, .98 - a, .5))); sw.forEach((m, i) => { const v = (t * .7 + i * .5) % 1; m.position.set(i ? .13 : -.13, .9 - v * .5, .46); m.scale.setScalar(1.3 - v * .5); }); p.head.rotation.x = .2; p.mood(-1, t); } else if (num || k === 'easy') { const w = .1 * sin(t * 8); aim(0, toG(V3(-.8, 1.6 + w, .12))); aim(1, toG(V3(.8, 1.6 + w, .12))); p.mood(1, t); } else { aim(0, V3(-.25, 1.05 + .03 * sin(t * 6), .34)); aim(1, V3(-.3, 1.0, -.1)); p.mood(k === 'nerv' ? -.5 : .6, t); } }); return;
   }
   if (/^(write|draw|line|glue)$/.test(kind)) {
     desk(); const q = sheet(), N = 44, pts = [];
@@ -111,7 +111,7 @@ function doing(p, kind, A, g, col, depth) {
 }
 /* 一個蛋糕／披薩分成四份，立起來給人看：half 吃掉左半、quarter 吃掉一份、piece 拿走一份、all 全部吃完、four 切成四塊。先看到一整個，再一份一份不見，留下虛線 */
 function portion(p, A, cake, how) {
-  const g = G(p), D1 = cake ? .5 : .14, gone = { half: cake ? [2, 3] : [1, 2], quarter: [2], piece: cake ? [3] : [1], all: [0, 1, 2, 3], four: [] }[how], L = 8; g.rotation.x = cake ? -.92 : -.42; if (cake) g.position.y = -.42;
+  const g = G(p), D1 = cake ? .5 : .14, gone = { half: cake ? [2, 3] : [1, 2], quarter: [3], piece: cake ? [3] : [1], all: [0, 1, 2, 3], four: [] }[how], L = 8; g.rotation.x = cake ? -.92 : -.42; if (cake) g.position.y = -.42;
   const pl = cyl(1.18, 1.18, .05, cake ? '#d4ebfa' : '#ffffff', 0, 0, -.03, g); pl.rotation.x = PI / 2; tor(1.1, .025, '#4a90d8', 0, 0, .005, g);
   const wedge = (r, d, m, z, o) => { const q = new T.Shape(); q.moveTo(0, 0); q.lineTo(r, 0); q.absarc(0, 0, r, 0, PI / 2); return add(new T.ExtrudeGeometry(q, { depth: d, bevelEnabled: false, curveSegments: 20 }), m, 0, 0, z, o); };
   [0, 1, 2, 3].forEach(i => {
@@ -126,7 +126,7 @@ function portion(p, A, cake, how) {
       h.visible = u < .99; h.position.set(mx * u * .9, my * u * .9, u * .5); h.scale.setScalar(max(.01, 1 - u * .8));
     });
   });
-  if (how === 'half' || how === 'quarter') { const l = txt(how === 'half' ? '½' : '¼', .95, .95, g, how === 'half' && cake ? 0 : -.47, how === 'quarter' || cake ? -.47 : 0, .12, '#e0322a'); if (how === 'quarter') l.scale.setScalar(.75); A.push(t => { l.visible = t % L > (how === 'half' ? 3.5 : 2.6); }); }
+  if (how === 'half' || how === 'quarter') { const l = txt(how === 'half' ? '½' : '¼', .95, .95, g, how === 'half' && cake ? 0 : cake ? .47 : -.47, how === 'quarter' || cake ? -.47 : 0, .12, '#e0322a'); if (how === 'quarter') l.scale.setScalar(.75); A.push(t => { l.visible = t % L > (how === 'half' ? 3.5 : 2.6); }); }
 }
 /* 做菜：烤箱（爐子）→ 端起來 → 走過去 → 放到桌上（桌面高 .76、在 x 1.5） */
 function bake(p, nm, size, kind, A, depth, g) {
