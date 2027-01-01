@@ -98,6 +98,34 @@
         if (two) d.push('c#c8704a 1.3 .32 -.02 .27 .24 .64', `P${b} 1.3 0 .98 ${asker && how !== 'All' ? 'askSit' : 'dine'} -62`, ...(how === 'All' ? [sl + ' 1.4'] : []));
         d.push('c#b07a48 0 .98 .1 .8 .8 .07', 'c#8a5a30 0 .5 .1 .07 .07 .96', 'c#8a5a30 0 .03 .1 .34 .38 .05', `@${fd}${how} 0 .1 .56 1.56`); return { f: 'eaten /kitchen', d: d.join(';'), h: asker ? [[1.3, 2.25, 0], [-1.3, 2.25, 0]] : null };
       } }
+    /* 用工具：湯匙喝湯、叉子吃蛋糕、刷牙、寫字、切麵包…… 要看到真的在用（noun3d 的 doing） */
+    { const q = (' ' + text0 + ' ' + ctx + ' ').toLowerCase().replace(/[^a-z']/g, ' ').replace(/ +/g, ' '), ans = (' ' + text0.toLowerCase() + ' ').replace(/[^a-z']+/g, ' '), has1 = r => r.test(q), no = / (not|never|neither|lost|extra|made of|need|dropped|silver|wooden) /.test(ans), did = / (use|uses|with|from|cut|write|draw|operate|dry|yummy|hot|taste) /.test(ans);
+      const sb = (ans.match(/^ (?:my )?(dad|mom|grandma|grandpa|father|mother|brother|sister) /) || [])[1], third = !!sb || / does mom | does your mom | does your dad /.test(q), P0 = sb ? WHO[sb] : / does (mom|your mom) /.test(q) ? 'woman' : who;
+      const eat = (u, prop) => { const d = ['c#c8704a -1.12 .32 -.02 .27 .24 .64', `P${P0} -1.12 0 .98 dine 62`, u, 'c#b07a48 0 .98 .15 .66 .66 .07', 'c#8a5a30 0 .5 .15 .07 .07 .96', 'c#8a5a30 0 .03 .15 .34 .38 .05', ...(prop ? [prop] : [])]; if (asker) d.push('c#c8704a 1.12 .32 -.02 .27 .24 .64', `P${asker} 1.12 0 .98 askSit -62`); return { f: '/kitchen', d: d.join(';'), h: asker ? [[1.12, 2.25, 0], [-1.12, 2.25, 0]] : null }; };
+      const act1 = (x, f, more) => { let d = [`P${P0} -.85 0 1.08 none 58`, 'X' + x, ...(more || [])], h = null; if (asker) { const k = talkers(['Fx .5 0 1.7 0', d[0]], who, asker, third ? '' : 'i'); d = d.concat(k); h = k.h; } return { f, d: d.join(';'), h }; };
+      const cook = (v, k) => window.sentScene(`${P0 === 'woman' ? 'Mom' : P0 === 'man' ? 'Dad' : 'I'} ${v}.`, { who, head, ctx: asker ? 'How do you cook?' : '', asker, alt });
+      if (!no && did) {
+        if (has1(/ (soup|noodles?) /) && has1(/ (spoon|chopsticks?|yummy|taste|hot) /) && !/^ (the|mom|dad) /.test(ans) && !/ burn | careful | carry /.test(q)) return eat(/ chopsticks? /.test(q) ? 'Unoodle .46 bowl 0' : / noodle /.test(q) ? 'U湯麵 .46 spoon 0' : 'Usoup .46 spoon 0');
+        if (has1(/ fork /)) return eat('Ucake .34 fork 0'); if (has1(/ drink (water )?from a cup /) || / drink from a cup /.test(ans)) return eat('Uwater .3 sip 0');
+        if (has1(/ bread /) && has1(/ flour /)) return cook('bake bread'); if (has1(/ fry eggs /)) return cook('fry an egg'); if (has1(/ uses a big pot /)) return cook('cook soup'); if (has1(/ uses a big wok /)) return cook('cook noodles'); if (has1(/ uses steam /)) return cook('cook bun'); if (has1(/ gas stove /)) return cook('cook soup');
+        const col = Object.keys(COL).find(c => q.includes(' ' + c + ' ')), cc = col ? COL[col] : '';
+        if (has1(/ ruler /)) return act1('line', '/class'); if (/ (pencil|pen|crayon|marker) /.test(q)) return act1((/ draw /.test(q) ? 'draw' : 'write') + (cc || (/ crayon /.test(q) ? '#e0322a' : / (pen|marker) /.test(q) ? '#2f7fe0' : '')), / math |class|board|write/.test(q) ? '/class' : '/home');
+        if (has1(/ knife /)) return act1('cut', '/kitchen'); if (has1(/ cut (the )?paper /)) return act1('snip', '/home'); if (has1(/ (glue|paste) | some tape /)) return act1('glue', '/home');
+        if (has1(/ hammer | use a nail /)) return act1('hammer', '/home'); if (has1(/ needle /)) return act1('sew', '/home'); if (/ use my key /.test(ans)) return act1('key', '/home'); if (has1(/ pump /)) return act1('pump', '/park');
+        if (/ my camera /.test(ans)) return act1('camera', '/park', ['@flower .75 .3 1']); if (/ use my cellphone /.test(ans)) return act1('phone', '/home', ['e💬 -.2 2.6 .1 .55 .55']); if (has1(/ dryer /)) return act1('dryer', '/home'); if (has1(/ toothbrush /)) return act1('brush', '/home');
+        if (has1(/ napkin /)) return act1('napkin', '/kitchen'); if (has1(/ towel /)) return act1('towel', '/home'); if (has1(/ soap /)) return act1('soap', '/home'); if (has1(/ flashlight /)) return act1('light', '/home night t9'); if (/ use (my|the) computer | operate it /.test(ans)) return act1('type', '/home');
+      }
+      /* 考試、數學題：難 → 看不懂的題目＋問號；簡單 → 一下就寫出來；考得好才有分數 */
+      { const E = (k, b) => act1('exam' + k, '/class' + (b ? ' bd' + b : '')), H = '37_×_58_−_196_=_?', good = / (good (grade|score)|perfect|(result|test result) was good|did very well|my good score|pleased with it) /.test(ans), sub = / english /.test(q) ? 'eng' : / math /.test(q) ? 'math' : '';
+        if (/ difficulty with long words | trouble with this word /.test(ans)) return E('word', 'A_B_C');
+        if (/ (math problem is (hard|difficult)|it is difficult|it is a little hard|trouble with math) /.test(ans) && / (math|test) /.test(q)) return E('hard', H);
+        if (/ this problem is easy /.test(ans)) return E('easy'); if (/ solve this math problem | can figure it out /.test(ans)) return E('do', '24_÷_3_=_8');
+        if (/ ninety on the test /.test(ans)) return E('90'); if (/ did not fail /.test(ans)) return E('75'); if (good && / (test|english|score) /.test(q)) return E('100');
+        if (/ do not omit your name /.test(ans)) return E('name'); if (/ nervous before a test /.test(ans)) return E('nerv');
+        if (/ (have an? (\w+ )?(test|exam|quiz)|my test is tomorrow|check my answers|i am aware of it) /.test(ans) && / (test|exam|quiz) /.test(q)) return E(sub); }
+      if (!no && / brush (my|your|his|her|our) teeth /.test(ans)) return act1('brush', '/home'); if (!no && / wash (my|your|his|her|our) hands /.test(ans)) return act1('soap', '/home');
+      if (/^ i drink water every day $/.test(ans)) return eat('Uwater .3 sip 0');
+    }
     const text = window.sentFull(text0, ctx), K = parse(text, head), C = ctx ? parse(ctx, head) : [], has = (...w) => K.some(k => w.includes(k.t) || w.includes(k.l)), hl = head.toLowerCase(), all = ' ' + K.map(k => k.t).join(' ') + ' ';
     if (!K.length) return null; let vi = K.findIndex((k, i) => k.v && !(k.l === 'have' && K[i + 1]?.t === 'to') && !(k.l === 'do' && K.slice(i + 1).some(q => q.v)) && !/^(let|keep|try|go)$/.test(K.slice(i + 1).some(q => q.v) ? k.l : '')), V0 = vi >= 0 ? K[vi].l : ''; if (/^(like|love|want|need|hope|wish|enjoy|learn|try|go|start|begin|finish)$/.test(V0) || / (love|want|like) to /.test(all)) { const j = K.findIndex((k, i) => i > vi && i <= vi + 3 && (k.v || VERB[k.l]) && (K[i - 1].t === 'to' || /ing$/.test(k.t))); if (j > 0 && VERB[K[j].l]) vi = j; }
     const V = vi >= 0 ? K[vi].l : '', act = VERB[V] || '', be = K.findIndex(k => BE.has(k.t)), cutAt = vi >= 0 ? vi : be >= 0 ? be : K.length;
@@ -124,7 +152,7 @@
     if (/ click the mouse /.test(all)) objs.forEach(o => { if (o.k === 'mouse') o.w = '電腦滑鼠'; });
     if (sub.some(s => s.l === 'fisherman')) for (let i = objs.length; i--;) if (objs[i].k === 'fish') objs.splice(i, 1);
     if (objs.length > 1 && objs.some(o => /^(dog|cat|rabbit)$/.test(o.k))) for (let i = objs.length; i--;) if (objs[i].k === 'pet' || objs[i].k === 'animal') objs.splice(i, 1);
-    const neg = / (not|don't|never|cannot|can't|no|doesn't|isn't|nothing|none|nobody|seldom|didn't) /.test(all), fl = []; let d = [], lab = null;
+    const neg = / (not|don't|never|neither|cannot|can't|no|doesn't|isn't|nothing|none|nobody|seldom|didn't) /.test(all), fl = []; let d = [], lab = null;
     if (has('rain', 'rainy', 'raining', 'typhoon', 'storm')) fl.push('rain'); else if (has('snow', 'snowy', 'snowing', 'winter')) fl.push('snow');
     if (window.sentNight(text, ctx)) fl.push(...window.sentNight(text, ctx).split(' '));
     else if (!fl.length && (has('sunny', 'sun', 'sunshine') || has('morning', 'summer', 'afternoon', 'noon') && !/home|kitchen|bed|class|shop|clinic/.test(window.sentPlace(text, ctx, head, alt)))) { fl.push('sky'); if (!objs.some(o => o.k === 'sun')) d.push('@sun 2 -1.6 .5 3'); }
@@ -218,6 +246,20 @@
     } }
     { const t = onTable(d, objs); if (t) { d = t; if (neg) d = d.map(s => s.startsWith('l#e33 .05') ? s.split(';').map(q => q.split(' ').map((v, i) => i > 1 && (i - 2) % 3 === 1 ? (+v + .45).toFixed(2) : v).join(' ')).join(';') : s); } }
     if (asker && !asked) { const k = talkers(d, who, asker, !sub.length ? '' : /^(i|we|me)$/.test(sub[0].t) ? 'i' : sub[0].t === 'you' ? 'you' : ''); heads = k.h; if (made && /^(i|we)$/.test(sub[0].t)) heads[1][0] = .1; d = d.concat(k); }
-    if (!fl.includes('sea') && !(fl.includes('road'))) fl.push('/' + (/rain|snow|sky/.test(fl) && /home|bed|kitchen|class/.test(PB) ? 'park' : PB)); if (d.some(s => s.includes('b#b07a48'))) d = d.map(s => s.replace(/(^|;)F(plate|dish|saucer)(?=[ #])/g, '$1F餐盤')); return { f: [...new Set(fl)].join(' '), d: d.join(';').replace(/-?\d+\.\d{3,}/g, m => String(+(+m).toFixed(2))), h: heads };
+    let PB2 = PB;
+    /* 太陽、月亮、星星、雲、飛機、彩虹在天上，不放在地上；天氣好畫太陽；太陽升起／落下從山後面 */
+    { const sq = (' ' + text0 + ' ' + ctx + ' ').toLowerCase().replace(/[^a-z]/g, ' ').replace(/ +/g, ' '), nice = / weather /.test(sq) && / (nice|perfect|good|lovely|warm|hot|humid|pleasant|sunny) /.test(sq) && !/ (bad|horrible|cold|snowy|wind) /.test(sq);
+      if (nice) d = d.join(';').split(';').map(s => s.replace(/^Fweather(?=[ #])/, 'Fsun'));
+      const bad = / (bad|horrible|cold|snowy) /.test(sq) && / weather /.test(sq), stay = / (stay|stayed) (home|inside) /.test(sq) && / (storm|typhoon|weather) /.test(sq);
+      if (d.join(';').includes('Fsun')) d = d.join(';').split(';').filter(s => !s.startsWith('@sun'));
+      if (stay) { d = d.join(';').split(';').filter(s => !/^F(storm|typhoon|weather)/.test(s)); d.push('e⛈️ .2 2.5 .1 1 1'); PB2 = 'home'; fl.splice(0, 99, ...fl.filter(f => !/rain|snow|sky/.test(f))); }
+      else if (bad) { const cold = / (cold|snowy) /.test(sq); d = d.join(';').split(';').map(s => s.replace(/^Fweather(?=[ #])/, cold ? 'Fsnow' : 'Flightning')); if (!fl.some(f => /rain|snow/.test(f))) fl.push(cold ? 'snow' : 'rain'); }
+      if (!/ picture /.test(sq)) {
+        const AIR = / (fly|flies|flew) /.test(sq) ? /^F(bird|eagle)[ #]/ : /^$/, SKYO = /^F(sun|moon|star|cloud|rainbow|lightning|thunder|sky|airplane|plane|airline|flight|helicopter|kite|typhoon|weather|wind|planet|earth|space)[ #]/, set = / (rise|comes up|come up) /.test(sq) ? 1 : / (goes down|go down|disappear) /.test(sq) ? -1 : 0, UP = s => (SKYO.test(s) || AIR.test(s)) && !/^Fstar .*stick/.test(s) && !/ stick | blank /.test(sq) && !/ [A-Z]$/.test(s);
+        let hit = 0, lo = 9; d = d.join(';').split(';').map(s => { if (!UP(s)) { const m = s.match(/^[FP]\S+ (-?[\d.]+)/); if (m) lo = Math.min(lo, +m[1]); return s; } const k = s.split(' '); hit = 1; lo = Math.min(lo, +k[1]); if (+k[2] < -2) { k[2] = '-1.2'; k[3] = String(Math.min(1.5, +k[3])); } const sun = /^Fsun/.test(s); k[4] = String(Math.max(+k[4] || 0, sun ? 2.3 : 1.5));
+          if (sun && set) return `>y ${set > 0 ? '-1.45 0' : '0 -1.45'} 5;${k[0]} ${k[1]} -1.2 1.15 1.75;>.;s#5fae44 ${k[1]} -.1 -.45 1 ${asker ? 1.05 : 1.5} 1.15 .5;e${set > 0 ? 'EAST_東' : 'WEST_西'}#ffffff ${k[1]} .62 .12 1.1 .32`; return k.join(' '); });
+        if (hit) { if (set && d.some(s => /Fsun/.test(s))) fl.splice(0, 99, ...fl.filter(f => !/^(night|t\d.*)$/.test(f))); if (d.some(s => /^F(planet|earth|space)[ #]/.test(s)) && !fl.includes('night') || d.some(s => /^F(star|moon)[ #]/.test(s)) && !fl.includes('night')) { fl.splice(0, 99, ...fl.filter(f => f !== 'sky'), 'night', 't9'); d = d.filter(s => !/^@(cloud|sun)/.test(s)); } if (!/ home /.test(sq) && /home|class|kitchen/.test(PB)) PB2 = 'park'; if (!d.some(s => /(^|;)P/.test(s))) d.push(`P${who} ${+(lo - (set ? 1.95 : 1.15)).toFixed(2)} .1 1.08 ${/ (wind|weather|rain) /.test(sq) ? 'wave' : 'point'}`); }
+      } }
+    if (!fl.includes('sea') && !(fl.includes('road'))) fl.push('/' + (/rain|snow|sky/.test(fl) && /home|bed|kitchen|class/.test(PB2) ? 'park' : PB2)); if (d.some(s => s.includes('b#b07a48'))) d = d.map(s => s.replace(/(^|;)F(plate|dish|saucer)(?=[ #])/g, '$1F餐盤')); return { f: [...new Set(fl)].join(' '), d: d.join(';').replace(/-?\d+\.\d{3,}/g, m => String(+(+m).toFixed(2))), h: heads };
   };
 })();
