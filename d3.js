@@ -5,23 +5,29 @@ const OPP = (() => {
   list.forEach((p, i) => p.w.forEach((w, s) => { if (!by.has(w)) by.set(w, []); by.get(w).push({ p: i, s }); }));
   return { list, by };
 })();
-const NOUN3 = new Set(window.NOUN3D.trim().split('\n').flatMap(l => l.split('|')[0].split('=')));
+const CAP3 = new Map(), NOUN3 = new Set(window.NOUN3D.trim().split('\n').flatMap(l => { const a = l.split('|'), w = a[0].split('='); if (a[3]) w.forEach(x => CAP3.set(x, a[3].split('~'))); return w; }));   // CAP3：圖下面的說明 [中文, 英文]
 const D3 = { mod: null, h: null, p: 0, s: 0, auto: 0, q: null, k: 0 };
 document.head.insertAdjacentHTML('beforeend', `<style>
 .d3{width:100%;max-width:420px;aspect-ratio:4/3;margin:0 auto 8px;border-radius:16px;overflow:hidden;background:#fdf3df;display:flex;align-items:center;justify-content:center;font-size:64px}
 .d3 canvas,.d3 img{display:block;width:100%;height:100%;border-radius:16px}
+.d3cap{display:inline-block;max-width:100%;margin:2px 0 6px;padding:8px 16px;border:0;border-radius:14px;background:#fff1dd;color:#3a2a1a;font:inherit;font-size:20px;line-height:1.5;cursor:pointer}
 .opp{margin:14px 0 4px;padding:12px;border:3px solid #ffd3a8;border-radius:18px;background:#fffaf2}.opp h3{margin:0 0 8px;font-size:19px}
 .opp2{display:flex;gap:10px;max-width:420px;margin:0 auto}.opp2 button{flex:1;min-width:0;padding:10px 4px;border:3px solid #e6d8c6;border-radius:14px;background:#fff;font:inherit;color:#3a2a1a;cursor:pointer}
 .opp2 b{display:block;font-size:24px;overflow-wrap:anywhere}.opp2 span{font-size:16px}.opp2 button.on{border-color:#ef6c1f;background:#ffeeda}
 .opps{margin:10px 0 0;min-height:62px;font-size:20px}.opps small{display:block;font-size:16px;color:#7a5a40}
 .oppt{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:8px}.oppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.oppl button,.oppt button{padding:10px 8px;border:2px solid #f1d9bf;border-radius:12px;background:#fff;font:inherit;font-size:16px;color:#3a2a1a;cursor:pointer}.oppt button.on{background:#ffeeda;border-color:#ef6c1f}
 .oppl small{display:block;color:#7a5a40}</style>`);
-const d3Load = () => D3.mod || (D3.mod = import('./noun3d.js?v=1').then(() => import('./opp3d.js?v=1')).catch(e => { D3.mod = null; throw e; }));
+const d3Load = () => D3.mod || (D3.mod = import('./noun3d.js?v=2').then(() => import('./opp3d.js?v=2')).catch(e => { D3.mod = null; throw e; }));
 async function d3Mount(name, side = 0) {   // 打不開 3D 時，留著原本的表情圖
   const el = document.querySelector('.d3'), k = ++D3.k; D3.h = null; if (!el) return;
   try { const m = await d3Load(); if (k !== D3.k || !el.isConnected) return; const h = m.mount(el, name); h.side(side, true); D3.h = h; h.side(D3.s); } catch (e) { console.warn('3D 打不開', e); }
 }
-const d3Top = (w, emo) => !OPP.by.has(w) && NOUN3.has(w) ? `<div class="d3" role="img" aria-label="${esc(w)} 的 3D 圖">${emo}</div>` : `<div class="emo">${emo}</div>`;
+const d3Cap = k => { const c = CAP3.get(k); return c ? `<button class="d3cap" data-d3="cap:${esc(k)}">🔊 ${c[1] ? esc(c[1]) + '<br>' : ''}${esc(c[0])}</button>` : ''; };
+function d3Top(w, emo) {
+  if (OPP.by.has(w) || !NOUN3.has(w)) return `<div class="emo">${emo}</div>`;
+  const two = w + '~2', lab = k => esc((CAP3.get(k) || [w])[0]);
+  return `<div class="d3" role="img" aria-label="${esc(w)} 的 3D 圖">${emo}</div>${NOUN3.has(two) ? `<div class="oppt">${[w, two].map((k, i) => `<button data-d3="mean:${esc(k)}" class="${i ? '' : 'on'}">${i + 1}. ${lab(k)}</button>`).join('')}</div>` : ''}<div id="d3Cap">${d3Cap(w)}</div>`;
+}
 function oppBody(i) {
   const p = OPP.list[i], b = s => `<button data-d3="side:${s}" aria-pressed="false"><b>${esc(p.w[s])}</b><span>${esc(p.z[s])}</span></button>`;
   return `<div class="d3" role="img" aria-label="${esc(p.w[0])} 和 ${esc(p.w[1])} 的 3D 圖">${PIC[p.w[D3.s]] || ''}</div><div class="opp2">${b(0)}${b(1)}</div><div class="opps"></div><button class="say" data-d3="both" style="font-size:17px;padding:8px 14px">🔊 兩個一起念</button>`;
@@ -81,5 +87,10 @@ document.addEventListener('click', e => {
   if (k === 'side') { clearInterval(D3.auto); const s = +a, p = OPP.list[D3.p]; oppSide(s); speakParts([...oppSay(s), { t: p.en[s], lang: 'en', who: LVOICE }, { t: p.zh[s], lang: 'zh', who: LVOICE }]); }
   else if (k === 'both') { clearInterval(D3.auto); oppSide(0); speakParts([...oppSay(0), ...oppSay(1)]); const n = D3.p; setTimeout(() => { if (D3.p === n && D3.s === 0 && document.querySelector('.opp2')) oppSide(1); }, 2600); }
   else if (k === 'tab') { hush(); D3.p = +a; D3.s = +c; document.querySelectorAll('.oppt button').forEach(x => x.classList.toggle('on', x === b)); document.getElementById('oppBody').innerHTML = oppBody(D3.p); oppGo(); }
+  else if (k === 'cap' || k === 'mean') {
+    hush(); const key = b.dataset.d3.slice(k.length + 1), cp = CAP3.get(key) || [];
+    if (k === 'mean') { document.querySelectorAll('.oppt button').forEach(x => x.classList.toggle('on', x === b)); document.getElementById('d3Cap').innerHTML = d3Cap(key); D3.s = 0; d3Mount('n:' + key); }
+    speakParts([...(cp[1] ? [{ t: cp[1], lang: 'en', who: LVOICE }] : []), ...(cp[0] ? [{ t: cp[0], lang: 'zh', who: LVOICE }] : [])]);
+  }
   else if (k === 'list') oppList(); else if (k === 'open') oppOpen(+a); else if (k === 'quiz') oppQuiz(); else if (k === 'ans') oppAns(a); else if (k === 'next') oppNext();
 });
